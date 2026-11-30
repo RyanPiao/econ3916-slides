@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
  <head>
-<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=bbfd9a14010fef88920f0d5db1653743">
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=43910b14691c040fa3c0b44de121d98c">
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Unsupervised Learning: Clustering Economies</title>
@@ -691,24 +691,27 @@ pca.explained_variance_ratio_.round(3)</code></pre><div class="mk-out mk-mono" s
     </section>
 
     <section id="discussion">
-     <h2><i class="fa-solid fa-comments" style="color: var(--accent-color);"></i> In-Class Discussion</h2>
+     <h2><i class="fa-solid fa-lightbulb" style="color: var(--accent-color);"></i> Think First: Which Label for Guyana?</h2>
      <div class="content">
-      <div class="discussion-prompt">
-       
-       <p style="font-size: 18pt; margin-top: 8px;">"Which classification system is better for understanding global development?"</p>
+      <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> The World Bank says <strong>High income</strong>. Lab 22&rsquo;s K-Means puts Guyana in the <strong>94-country middle cluster</strong>. Who is right?</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;">
+       <table style="font-size: 13.5pt; border-collapse: collapse; width: 100%;">
+        <tr style="color: var(--muted-color); border-bottom: 2px solid #ddd;"><td style="padding: 5px 14px;"></td><td style="padding: 5px 14px; text-align: right;">GDP per capita (PPP \$)</td><td style="padding: 5px 14px; text-align: right;">Life exp.</td><td style="padding: 5px 14px; text-align: right;">Infant mort.</td></tr>
+        <tr style="font-weight:700;"><td style="padding: 5px 14px;">Guyana</td><td style="padding: 5px 14px; text-align: right;">97,899</td><td style="padding: 5px 14px; text-align: right;">70.3</td><td style="padding: 5px 14px; text-align: right;">23.2</td></tr>
+        <tr style=""><td style="padding: 5px 14px;">Middle cluster, average</td><td style="padding: 5px 14px; text-align: right;">25,960</td><td style="padding: 5px 14px; text-align: right;">75.1</td><td style="padding: 5px 14px; text-align: right;">12.0</td></tr>
+        <tr style=""><td style="padding: 5px 14px;">Richest cluster, average</td><td style="padding: 5px 14px; text-align: right;">76,566</td><td style="padding: 5px 14px; text-align: right;">81.3</td><td style="padding: 5px 14px; text-align: right;">5.0</td></tr>
+       </table>
+       <div style="font-size: 15pt; line-height: 1.5;">
+        <p><strong>1.</strong> A development bank decides whether Guyana may borrow on concessional terms. Which label should it use?</p>
+        <p style="margin-top: 8px;"><strong>2.</strong> A researcher asks which countries Guyana&rsquo;s development resembles. Which label?</p>
+       </div>
       </div>
-      <div style="margin-top: 16px;">
-       <p style="font-size: 15pt;"><strong>Instructions:</strong></p>
-       <ul>
-        <li>Pair up. One partner argues for the <strong>World Bank</strong> system; the other argues for <strong>K-Means</strong>.</li>
-        <li>Then <strong>switch</strong> sides.</li>
-       </ul>
+      <p style="margin-top: 10px; font-size: 14pt; color: var(--muted-color);"><i class="fa-regular fa-clock"></i> Think on your own, then tell a neighbour. Press <strong>2</strong> for the timer.</p>
+      <div class="fragment key-result" style="margin-top: 10px;">
+       <p><strong>1. The World Bank&rsquo;s.</strong> One published number against fixed lines: Guyana can check it, and it does not change with \(K\), a seed or the features.</p>
+       <p style="margin-top: 6px;"><strong>2. K-Means.</strong> Oil lifted income past the richest cluster&rsquo;s average, but health still looks like the middle group&rsquo;s. Same country, two right answers: it depends on the decision.</p>
       </div>
-      <div style="text-align: center; margin-top: 14px;">
-       <span class="timer-badge"><i class="fa-solid fa-clock"></i> 2 minutes</span>
-      </div>
-               <p style="margin-top: 14px; font-size: 14pt; color: var(--muted-color);"><i class="fa-regular fa-clock"></i> Press <strong>2</strong> to start the timer.</p>
-        </div>
+     </div>
     </section>
 
     <section id="debrief">
@@ -716,7 +719,7 @@ pca.explained_variance_ratio_.round(3)</code></pre><div class="mk-out mk-mono" s
      <div class="content">
       <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> When would you use each system?</p>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-       <div style="padding: 18px; border-left: 3px solid var(--secondary-color); background: #f8f6f3; border-radius: 4px;">
+       <div style="padding: 12px 18px; border-left: 3px solid var(--secondary-color); background: #f8f6f3; border-radius: 4px;">
         <p style="font-size: 14pt; font-weight: 600; color: var(--secondary-color); margin-bottom: 6px;">World Bank is better when&hellip;</p>
         <ul>
          <li style="font-size: 14pt;">Transparency matters (any government can verify)</li>
@@ -724,7 +727,7 @@ pca.explained_variance_ratio_.round(3)</code></pre><div class="mk-out mk-mono" s
          <li style="font-size: 14pt;">Administrative decisions (lending eligibility)</li>
         </ul>
        </div>
-       <div style="padding: 18px; border-left: 3px solid var(--accent-color); background: #f8f6f3; border-radius: 4px;">
+       <div style="padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #f8f6f3; border-radius: 4px;">
         <p style="font-size: 14pt; font-weight: 600; color: var(--accent-color); margin-bottom: 6px;">K-Means is better when&hellip;</p>
         <ul>
          <li style="font-size: 14pt;">You want to discover latent structure</li>
@@ -733,10 +736,10 @@ pca.explained_variance_ratio_.round(3)</code></pre><div class="mk-out mk-mono" s
         </ul>
        </div>
       </div>
-      <div class="fragment" style="margin-top: 16px;">
-       <p style="font-size: 15pt;"><strong>Brief alternatives:</strong></p>
+      <div class="fragment" style="margin-top: 10px;">
+       <p style="font-size: 15pt;"><strong>Brief alternatives:</strong> <span style="font-size: 12.5pt; color: var(--muted-color); margin-left: 8px;"><i class="fa-solid fa-book-open"></i> To study them, K-Means and PCA too: <a href="https://www.statlearning.com/" target="_blank" rel="noopener"><em>ISLP</em> (free, Python), Ch 12 &#8599;</a> &middot; <a href="https://scikit-learn.org/stable/modules/clustering.html#overview-of-clustering-methods" target="_blank" rel="noopener">scikit-learn&rsquo;s side-by-side comparison &#8599;</a></span></p>
        <div class="mathjax_ignore tex2jax_ignore" style="margin: 6px 0 4px;"><svg viewBox="0 0 1160 150" width="100%" role="img" aria-label="Three small pictures: DBSCAN groups dense dots and leaves stray dots as noise; a dendrogram joins groups step by step; a mixture model gives one dot 70 percent and 30 percent." style="display:block;font-family:inherit"><rect x="0" y="0" width="370" height="150" rx="8" fill="#f8f6f3"/><rect x="395" y="0" width="370" height="150" rx="8" fill="#f8f6f3"/><rect x="790" y="0" width="370" height="150" rx="8" fill="#f8f6f3"/><circle cx="40" cy="60" r="6" fill="#C47B5A"/><circle cx="55" cy="48" r="6" fill="#C47B5A"/><circle cx="62" cy="70" r="6" fill="#C47B5A"/><circle cx="48" cy="78" r="6" fill="#C47B5A"/><circle cx="75" cy="58" r="6" fill="#C47B5A"/><circle cx="200" cy="95" r="6" fill="#6B8BA4"/><circle cx="215" cy="82" r="6" fill="#6B8BA4"/><circle cx="228" cy="100" r="6" fill="#6B8BA4"/><circle cx="210" cy="110" r="6" fill="#6B8BA4"/><circle cx="130" cy="30" r="6" fill="none" stroke="#8C8580" stroke-width="2"/><circle cx="300" cy="40" r="6" fill="none" stroke="#8C8580" stroke-width="2"/><circle cx="150" cy="125" r="6" fill="none" stroke="#8C8580" stroke-width="2"/><text x="312" y="128" font-size="14" text-anchor="end" fill="#6B645E">open dots: noise</text><path d="M460,120V95H500V120M560,120V100H600V120M480,95V60H580V100M580,60" fill="none" stroke="#2D2D2D" stroke-width="2"/><path d="M530,60V30H680V120" fill="none" stroke="#2D2D2D" stroke-width="2"/><line x1="440" x2="720" y1="78" y2="78" stroke="#C47B5A" stroke-dasharray="5 4" stroke-width="2"/><text x="720" y="72" font-size="14" text-anchor="end" fill="#C47B5A">cut here: K = 3</text><circle cx="875" cy="80" r="42" fill="#C47B5A" fill-opacity=".18" stroke="#C47B5A"/><circle cx="1000" cy="80" r="42" fill="#6B8BA4" fill-opacity=".18" stroke="#6B8BA4"/><circle cx="925" cy="80" r="8" fill="#2D2D2D"/><text x="925" y="134" font-size="15" text-anchor="middle" fill="#2D2D2D">70% orange, 30% blue</text></svg></div>
-       <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; font-size: 13.5pt;"><p><strong>DBSCAN</strong>: groups dense dots, no \(K\) needed, strays left as noise</p><p><strong>Hierarchical</strong>: a tree of merges; cut it at any \(K\)</p><p><strong>Mixture models (GMMs)</strong>: each dot gets a probability per group</p></div>
+       <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; font-size: 13.5pt;"><p><strong>DBSCAN</strong>: groups dense dots, no \(K\) needed, strays left as noise<span style="display:block;font-size:11pt;margin-top:3px;color:var(--muted-color);"><code>sklearn.cluster.<wbr>DBSCAN</code> &middot; <a href="https://scikit-learn.org/stable/modules/clustering.html#dbscan" target="_blank" rel="noopener">guide &#8599;</a></span></p><p><strong>Hierarchical</strong>: a tree of merges; cut it at any \(K\)<span style="display:block;font-size:11pt;margin-top:3px;color:var(--muted-color);"><code>sklearn.cluster.<wbr>AgglomerativeClustering</code> &middot; <a href="https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering" target="_blank" rel="noopener">guide &#8599;</a></span></p><p><strong>Mixture models (GMMs)</strong>: each dot gets a probability per group<span style="display:block;font-size:11pt;margin-top:3px;color:var(--muted-color);"><code>sklearn.mixture.<wbr>GaussianMixture</code> &middot; <a href="https://scikit-learn.org/stable/modules/mixture.html" target="_blank" rel="noopener">guide &#8599;</a></span></p></div>
       </div>
      </div>
     </section>
