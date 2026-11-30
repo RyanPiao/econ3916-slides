@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
  <head>
-<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=b8c35f0c6d95faec52723fc9ed8005ae">
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=ab1e2790aa2c1781792b0ef2e119caae">
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Unsupervised Learning: Clustering Economies</title>
@@ -11,6 +11,14 @@
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <link href="styles.css" rel="stylesheet">
   <link rel="stylesheet" href="../mock-cell.css">
+  <style>
+   /* the cover is laid out by hand (text left, picture right); the section-divider rules centre it, add a second bar and capitalise the name */
+   .reveal .slides section#title.section-divider { align-items: stretch !important; text-align: left; }
+   .reveal .slides section#title > div { width: 100%; }
+   .reveal .slides section#title h1 { text-align: left; }
+   .reveal .slides section#title h1::after { display: none; }
+   .reveal .slides section#title p { text-transform: none; letter-spacing: normal; margin-top: 0; }
+  </style>
  </head>
  <body>
   <div class="reveal">
@@ -36,7 +44,7 @@
        </div>
       </div>
       <div style="overflow: hidden;">
-       <img alt="Unsupervised learning — clustering without labels" src="figures/ch22-gemini-supervised-vs-unsupervised.png" style="width: 100%; height: 100%; object-fit: cover;">
+       <img alt="Lab 22's 209 economies on two principal components, in four K-Means clusters, each country joined to its centroid" src="figures/cover-ch22-clusters.png" style="width: 100%; height: 100%; object-fit: cover; display: block;">
       </div>
      </div>
     </section>
