@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
  <head>
-<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=46308fa71706f5e049c6b73b0e609dfe">
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=da90badbad12e6f55fcde53ebc1b0887">
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Unsupervised Learning: Clustering Economies</title>
@@ -199,22 +199,30 @@
     </section>
 
 
-    <section id="poll-1">
-     <h2><i class="fa-solid fa-chart-bar" style="color: var(--secondary-color);"></i> Class Poll</h2>
-     <div class="content">
-      <p class="text-xl" style="margin-bottom: 20px;">Without \(y\), which can you <strong>no longer</strong> compute?</p>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 800px;">
-       <div class="poll-option">A) Mean of \(X\)</div>
-       <div class="poll-option">B) \(R^2\)</div>
-       <div class="poll-option">C) Correlation between features</div>
-       <div class="poll-option">D) Standard deviation of features</div>
-      </div>
-      <div class="fragment">
-       <div class="key-result" style="margin-top: 20px;">
-        <p><strong>B) \(R^2\)</strong> &mdash; requires comparing predictions to actual \(y\). Means, correlations, and standard deviations only use \(\mathbf{X}\). Unsupervised learning needs entirely different evaluation metrics.</p>
+    <section>
+     <section id="poll-1" style="padding: 32px 55px;">
+      <h2><i class="fa-solid fa-square-poll-vertical" style="color: var(--secondary-color);"></i> Poll &mdash; What Needs \(y\)?</h2>
+      <div class="content">
+       <p class="text-lg" style="line-height: 1.5;">Without \(y\), which can you <strong>no longer</strong> compute?</p>
+       <div class="poll-grid" data-poll-id="ch22-econ3916-poll-without-y" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; font-size: 15pt;">
+        <div class="poll-option" data-choice="A" style="background: #f0f5f8; padding: 15px 20px; border-radius: 8px; cursor: pointer; transition: all 0.2s; border: 3px solid transparent;">A) Mean of \(X\)</div>
+        <div class="poll-option" data-choice="B" style="background: #f0f5f8; padding: 15px 20px; border-radius: 8px; cursor: pointer; transition: all 0.2s; border: 3px solid transparent;">B) \(R^2\)</div>
+        <div class="poll-option" data-choice="C" style="background: #f0f5f8; padding: 15px 20px; border-radius: 8px; cursor: pointer; transition: all 0.2s; border: 3px solid transparent;">C) Correlation between features</div>
+        <div class="poll-option" data-choice="D" style="background: #f0f5f8; padding: 15px 20px; border-radius: 8px; cursor: pointer; transition: all 0.2s; border: 3px solid transparent;">D) Standard deviation of features</div>
        </div>
       </div>
-     </div>
+     </section>
+     <section id="poll-1-reveal" data-poll-results="ch22-econ3916-poll-without-y" style="padding: 30px 55px;">
+      <h2><i class="fa-solid fa-circle-check" style="color: var(--success-color);"></i> Answer: B &mdash; \(R^2\) Needs \(y\)</h2>
+      <div class="poll-results-chart" data-poll-id="ch22-econ3916-poll-without-y" style="display:flex; gap:20px; align-items:flex-end; justify-content:center; height:120px; margin:8px 300px 30px;"></div>
+      <div class="content">
+       <div class="key-result">
+        <p><strong>B) \(R^2\)</strong> compares predictions with the actual \(y\). With no \(y\), there is nothing to compare with.</p>
+       </div>
+       <p style="font-size: 15pt; line-height: 1.55; margin-top: 14px;">The mean, the correlation and the standard deviation use only \(\mathbf{X}\). A correlation is between two features, so it needs no target either.</p>
+       <p style="font-size: 15pt; line-height: 1.55; margin-top: 10px; color: var(--secondary-color);"><i class="fa-solid fa-arrow-right"></i> So unsupervised learning needs its own scores. Section 3 builds them.</p>
+      </div>
+     </section>
     </section>
 
     <section class="section-divider" data-state="is-section-divider" id="section-2">
@@ -268,7 +276,7 @@
         <p style="font-size: 16pt; text-align: center; padding: 12px; background: #f8f6f3; border-radius: 4px;">
          \(\mu_k = \frac{1}{|C_k|} \sum_{i \in C_k} \mathbf{x}_i\)
         </p>
-        <p style="font-size: 13pt; color: var(--muted-color); margin-top: 8px;">Centroid = mean of assigned observations</p><p class="fragment" data-fragment-index="2" style="font-size: 13.5pt; margin-top: 6px;">Orange = A, B, C: \(\left(\tfrac{1+2+1}{3}, \tfrac{1+1+2}{3}\right) = (1.33, 1.33)\)</p>
+        <p style="font-size: 13pt; color: var(--muted-color); margin-top: 8px;">Centroid = mean of assigned observations</p><p class="fragment" data-fragment-index="2" style="font-size: 13.5pt; margin-top: 6px;">Orange = A, B, C: \(\left(\tfrac{1+2+1}{3}, \tfrac{1+1+2}{3}\right) = (1.33, 1.33)\); blue = D, E, F: \((8.33, 8.33)\)</p>
        </div>
       </div>
       <div class="fragment" data-fragment-index="3" style="margin-top: 14px;">
@@ -279,7 +287,7 @@
        <p style="font-size: 13pt; color: var(--muted-color); margin-top: 8px;">Lower WCSS = tighter clusters. Each iteration reduces or maintains WCSS &rArr; guaranteed convergence (to a <strong>local</strong> minimum). Six dots at the end: WCSS = 2.7.</p>
       </div>
       <p style="font-size: 12.5pt; color: var(--muted-color); margin-top: 8px;">Reading the symbols: \(\mathbf{x}_i\) = dot \(i\); \(\mu_k\) = centroid \(k\); \(C_k\) = the dots in group \(k\), \(|C_k|\) how many; \(c_i\) = the group dot \(i\) joins.</p>
-      </div><div class="mathjax_ignore tex2jax_ignore"><svg viewBox="0 0 360 350" width="360" height="350" role="img" aria-label="The six dots from the intuition page. B is 1.25 squared units from the orange centroid and 52.8 from the blue one, so B joins orange; the orange centroid then moves to (1.33, 1.33)." style="display:block;font-family:inherit"><line x1="47" x2="47" y1="330" y2="24" stroke="#eee"/><line y1="313" y2="313" x1="30" x2="336" stroke="#eee"/><line x1="81" x2="81" y1="330" y2="24" stroke="#eee"/><line y1="279" y2="279" x1="30" x2="336" stroke="#eee"/><line x1="115" x2="115" y1="330" y2="24" stroke="#eee"/><line y1="245" y2="245" x1="30" x2="336" stroke="#eee"/><line x1="149" x2="149" y1="330" y2="24" stroke="#eee"/><line y1="211" y2="211" x1="30" x2="336" stroke="#eee"/><line x1="183" x2="183" y1="330" y2="24" stroke="#eee"/><line y1="177" y2="177" x1="30" x2="336" stroke="#eee"/><line x1="217" x2="217" y1="330" y2="24" stroke="#eee"/><line y1="143" y2="143" x1="30" x2="336" stroke="#eee"/><line x1="251" x2="251" y1="330" y2="24" stroke="#eee"/><line y1="109" y2="109" x1="30" x2="336" stroke="#eee"/><line x1="285" x2="285" y1="330" y2="24" stroke="#eee"/><line y1="75" y2="75" x1="30" x2="336" stroke="#eee"/><line x1="319" x2="319" y1="330" y2="24" stroke="#eee"/><line y1="41" y2="41" x1="30" x2="336" stroke="#eee"/><g class="fragment fade-in" data-fragment-index="1"><line x1="81.0" y1="313.0" x2="47.0" y2="296.0" stroke="#C47B5A" stroke-width="3"/><line x1="81.0" y1="313.0" x2="242.5" y2="126.0" stroke="#6B8BA4" stroke-width="2" stroke-dasharray="6 4"/><text x="88" y="269" font-size="15" font-weight="700" fill="#C47B5A">1.25</text><text x="169" y="231" font-size="15" font-weight="700" fill="#6B8BA4">52.8</text></g><circle cx="47" cy="313" r="9" fill="#C47B5A" stroke="#fff" stroke-width="2"/><text x="34" y="332" font-size="15" font-weight="700" text-anchor="middle" fill="#2D2D2D">A</text><circle cx="81" cy="313" r="9" fill="#6B8BA4" stroke="#fff" stroke-width="2"/><circle class="fragment" data-fragment-index="2" cx="81" cy="313" r="9" fill="#C47B5A" stroke="#fff" stroke-width="2"/><text x="94" y="332" font-size="15" font-weight="700" text-anchor="middle" fill="#2D2D2D">B</text><circle cx="47" cy="279" r="9" fill="#C47B5A" stroke="#fff" stroke-width="2"/><text x="34" y="269" font-size="15" font-weight="700" text-anchor="middle" fill="#2D2D2D">C</text><circle cx="285" cy="75" r="9" fill="#6B8BA4" stroke="#fff" stroke-width="2"/><text x="272" y="65" font-size="15" font-weight="700" text-anchor="middle" fill="#2D2D2D">D</text><circle cx="319" cy="75" r="9" fill="#6B8BA4" stroke="#fff" stroke-width="2"/><text x="332" y="94" font-size="15" font-weight="700" text-anchor="middle" fill="#2D2D2D">E</text><circle cx="285" cy="41" r="9" fill="#6B8BA4" stroke="#fff" stroke-width="2"/><text x="298" y="31" font-size="15" font-weight="700" text-anchor="middle" fill="#2D2D2D">F</text><g class="fragment fade-out" data-fragment-index="2"><path  d="M38,287L56,305M56,287L38,305" stroke="#C47B5A" stroke-width="5"/></g><path  d="M234,117L252,135M252,117L234,135" stroke="#6B8BA4" stroke-width="5"/><g class="fragment" data-fragment-index="2"><path  d="M49,293L67,311M67,293L49,311" stroke="#C47B5A" stroke-width="5"/><text x="122" y="322" font-size="14" fill="#C47B5A" font-weight="700">(1.33, 1.33)</text></g></svg></div></div>
+      </div><div class="mathjax_ignore tex2jax_ignore"><svg viewBox="0 0 360 350" width="360" height="350" role="img" aria-label="The six dots from the intuition page. B is 1.25 squared units from the orange centroid and 52.8 from the blue one, so B joins orange; the orange centroid then moves to (1.33, 1.33) and the blue one to (8.33, 8.33)." style="display:block;font-family:inherit"><line x1="47" x2="47" y1="330" y2="24" stroke="#eee"/><line y1="313" y2="313" x1="30" x2="336" stroke="#eee"/><line x1="81" x2="81" y1="330" y2="24" stroke="#eee"/><line y1="279" y2="279" x1="30" x2="336" stroke="#eee"/><line x1="115" x2="115" y1="330" y2="24" stroke="#eee"/><line y1="245" y2="245" x1="30" x2="336" stroke="#eee"/><line x1="149" x2="149" y1="330" y2="24" stroke="#eee"/><line y1="211" y2="211" x1="30" x2="336" stroke="#eee"/><line x1="183" x2="183" y1="330" y2="24" stroke="#eee"/><line y1="177" y2="177" x1="30" x2="336" stroke="#eee"/><line x1="217" x2="217" y1="330" y2="24" stroke="#eee"/><line y1="143" y2="143" x1="30" x2="336" stroke="#eee"/><line x1="251" x2="251" y1="330" y2="24" stroke="#eee"/><line y1="109" y2="109" x1="30" x2="336" stroke="#eee"/><line x1="285" x2="285" y1="330" y2="24" stroke="#eee"/><line y1="75" y2="75" x1="30" x2="336" stroke="#eee"/><line x1="319" x2="319" y1="330" y2="24" stroke="#eee"/><line y1="41" y2="41" x1="30" x2="336" stroke="#eee"/><g class="fragment fade-in" data-fragment-index="1"><g class="fragment fade-out" data-fragment-index="2"><line x1="81.0" y1="313.0" x2="47.0" y2="296.0" stroke="#C47B5A" stroke-width="3"/><line x1="81.0" y1="313.0" x2="242.5" y2="126.0" stroke="#6B8BA4" stroke-width="2" stroke-dasharray="6 4"/></g><text x="206" y="262" font-size="14" fill="#6B645E">squared distance from B</text><text x="206" y="284" font-size="15" font-weight="700" fill="#C47B5A">to orange &#215;: 1.25</text><text x="206" y="305" font-size="15" font-weight="700" fill="#6B8BA4">to blue &#215;: 52.8</text></g><circle cx="47" cy="313" r="9" fill="#C47B5A" stroke="#fff" stroke-width="2"/><text x="34" y="332" font-size="15" font-weight="700" text-anchor="middle" fill="#2D2D2D">A</text><circle cx="81" cy="313" r="9" fill="#6B8BA4" stroke="#fff" stroke-width="2"/><circle class="fragment" data-fragment-index="2" cx="81" cy="313" r="9" fill="#C47B5A" stroke="#fff" stroke-width="2"/><text x="94" y="332" font-size="15" font-weight="700" text-anchor="middle" fill="#2D2D2D">B</text><circle cx="47" cy="279" r="9" fill="#C47B5A" stroke="#fff" stroke-width="2"/><text x="34" y="269" font-size="15" font-weight="700" text-anchor="middle" fill="#2D2D2D">C</text><circle cx="285" cy="75" r="9" fill="#6B8BA4" stroke="#fff" stroke-width="2"/><text x="272" y="65" font-size="15" font-weight="700" text-anchor="middle" fill="#2D2D2D">D</text><circle cx="319" cy="75" r="9" fill="#6B8BA4" stroke="#fff" stroke-width="2"/><text x="332" y="94" font-size="15" font-weight="700" text-anchor="middle" fill="#2D2D2D">E</text><circle cx="285" cy="41" r="9" fill="#6B8BA4" stroke="#fff" stroke-width="2"/><text x="298" y="31" font-size="15" font-weight="700" text-anchor="middle" fill="#2D2D2D">F</text><g class="fragment fade-out" data-fragment-index="2"><path  d="M38,287L56,305M56,287L38,305" stroke="#C47B5A" stroke-width="5"/></g><g class="fragment fade-out" data-fragment-index="2"><path  d="M234,117L252,135M252,117L234,135" stroke="#6B8BA4" stroke-width="5"/></g><g class="fragment" data-fragment-index="2"><path  d="M49,293L67,311M67,293L49,311" stroke="#C47B5A" stroke-width="5"/><text x="122" y="322" font-size="14" fill="#C47B5A" font-weight="700">(1.33, 1.33)</text><path  d="M287,55L305,73M305,55L287,73" stroke="#6B8BA4" stroke-width="5"/><text x="180" y="32" font-size="14" fill="#6B8BA4" font-weight="700">(8.33, 8.33)</text></g></svg></div></div>
      </div>
     </section>
 
@@ -845,7 +853,7 @@ pca.explained_variance_ratio_.round(3)</code></pre><div class="mk-out mk-mono" s
   <script>
    Reveal.initialize({
     hash: true,
-    slideNumber: 'c/t',
+    slideNumber: true,          // h.v like the other 3916 decks: sub-slides read 9.2, top-level numbers match the cards
     showSlideNumber: 'all',
     center: false,
     transition: 'none',
