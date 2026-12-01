@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
  <head>
-<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=f1f614d326ccc2415e5fd5e6968b8311">
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=6e1bab158548d2e84596f6c6c80b2d34">
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>NLP for Economists: Text as Data</title>
@@ -11,6 +11,14 @@
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <link href="styles.css" rel="stylesheet">
    <link rel="stylesheet" href="../mock-cell.css">
+  <style>
+   /* the cover is laid out by hand (text left, picture right); the section-divider rules centre it, add a second bar and capitalise the name */
+   .reveal .slides section#title.section-divider { align-items: stretch !important; text-align: left; }
+   .reveal .slides section#title > div { width: 100%; }
+   .reveal .slides section#title h1 { text-align: left; }
+   .reveal .slides section#title h1::after { display: none; }
+   .reveal .slides section#title p { text-transform: none; letter-spacing: normal; margin-top: 0; }
+  </style>
 </head>
  <body>
   <div class="reveal">
@@ -36,7 +44,7 @@
        </div>
       </div>
       <div style="overflow: hidden;">
-       <img alt="NLP for economists — converting text to numerical features" src="figures/ch23-tfidf-heatmap.png" style="width: 100%; height: 100%; object-fit: cover;">
+       <img alt="Lab 23's 243 FOMC meetings, 2000 to 2026, one stripe each in date order, coloured by net sentiment: blue positive, red negative, darkest red December 2008" src="figures/cover-ch23-fedspeak-stripes.png" style="width: 100%; height: 100%; object-fit: cover; display: block;">
       </div>
      </div>
     </section>
