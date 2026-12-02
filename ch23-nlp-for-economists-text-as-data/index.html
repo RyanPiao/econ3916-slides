@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
  <head>
-<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=50a795b1030fa6afe0be096c65eeb097">
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=1219ee4e4c4752c040f265a36ea2b197">
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>NLP for Economists: Text as Data</title>
@@ -486,7 +486,7 @@
      <div style="text-align: center; margin-top: 8px;">
       <div class="mathjax_ignore tex2jax_ignore" id="t23-fed" style="margin-top: 6px;"><svg viewBox="0 0 1160 250" width="100%" role="img" aria-label="Lab 23 net sentiment of each of the 243 sets of FOMC minutes, 2000 to 2026, as dots, with the effective fed funds rate as a line; the slider picks one meeting and shows its date, sentiment, rate and five most distinctive words." style="display:block;font-family:inherit"></svg><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:13pt;color:var(--muted-color);white-space:nowrap;">meeting</span><input type="range" min="0" max="242" step="1" value="90" style="flex:1 1 auto;" aria-label="which meeting"></div><p class="t23-out" style="font-size:14pt;margin:4px 0 0;"></p></div>
      </div>
-     <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 10px;"><div style="background: #fdf0f0; border-left: 5px solid var(--danger-color); border-radius: 8px; padding: 10px 14px;"><p style="font-size: 13pt; font-weight: 700; color: var(--danger-color);">What dips</p><p style="font-size: 13.5pt; line-height: 1.4; margin-top: 4px;">The tone falls below zero in bad times: the cuts of 2001, 2008 and 2020, and again in 2025.</p></div><div style="background: #fbf1eb; border-left: 5px solid var(--accent-color); border-radius: 8px; padding: 10px 14px;"><p style="font-size: 13pt; font-weight: 700; color: var(--accent-color);">What does not</p><p style="font-size: 13.5pt; line-height: 1.4; margin-top: 4px;">In 2022 the Fed raised rates fast, yet the tone stayed positive: the lists count &ldquo;increase&rdquo; and &ldquo;growth&rdquo; as good words.</p></div><div style="background: #eef3f7; border-left: 5px solid var(--secondary-color); border-radius: 8px; padding: 10px 14px;"><p style="font-size: 13pt; font-weight: 700; color: var(--secondary-color);">So</p><p style="font-size: 13.5pt; line-height: 1.4; margin-top: 4px;">A word count reads bad news, not where rates are going. For that, Bloomberg Economics and Morgan Stanley publish indexes built with trained models.</p></div></div>
+     <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 10px;"><div style="background: #fdf0f0; border-left: 5px solid var(--danger-color); border-radius: 8px; padding: 10px 14px;"><p style="font-size: 13pt; font-weight: 700; color: var(--danger-color);">What dips</p><p style="font-size: 13.5pt; line-height: 1.4; margin-top: 4px;">The tone falls below zero in bad times: the cuts of 2001, 2008 and 2020, and again in 2025.</p></div><div style="background: #fbf1eb; border-left: 5px solid var(--accent-color); border-radius: 8px; padding: 10px 14px;"><p style="font-size: 13pt; font-weight: 700; color: var(--accent-color);">What does not</p><p style="font-size: 13.5pt; line-height: 1.4; margin-top: 4px;">In 2022 the Fed raised rates fast, yet the tone stayed positive: the lists count &ldquo;increase&rdquo; and &ldquo;growth&rdquo; as good words.</p></div><div style="background: #eef3f7; border-left: 5px solid var(--secondary-color); border-radius: 8px; padding: 10px 14px;"><p style="font-size: 13pt; font-weight: 700; color: var(--secondary-color);">So</p><p style="font-size: 13.5pt; line-height: 1.4; margin-top: 4px;">A word count reads bad news, not where rates are going. For that, <a href="https://www.bloomberg.com/news/features/2024-04-28/will-the-fed-cut-rates-what-60-000-headlines-say-about-its-next-move" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">Bloomberg Economics</a> and <a href="https://web.archive.org/web/20260712181620/https://www.morganstanley.com/articles/mnlpfeds-sentiment-index-federal-reserve" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">Morgan Stanley</a> publish indexes built with trained models.</p></div></div>
     </section>
 
     <section id="decision-scenario" style="padding: 40px 50px;">
@@ -591,6 +591,44 @@
         </div>
       </div>
     </section>
+
+    <section id="option-c-start" style="padding: 36px 50px;">
+     <h2><i class="fa-solid fa-book-open" style="color: var(--secondary-color);"></i> Reading: Option C, How to Start a Fine-Tuned Transformer</h2>
+     <p style="font-size: 14pt; color: var(--muted-color); margin: 6px 0 12px;">For your project, not the hour. Option C from the decision scenario, in four steps.</p>
+     <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+      <div style="background: #f8f6f3; border-radius: 8px; padding: 10px 12px; border-top: 4px solid var(--secondary-color);"><p style="font-size: 13pt;"><strong>1. Start from a model that already reads text</strong>, such as RoBERTa.</p></div>
+      <div style="background: #f8f6f3; border-radius: 8px; padding: 10px 12px; border-top: 4px solid var(--secondary-color);"><p style="font-size: 13pt;"><strong>2. Add a last layer</strong> with three outputs: hawkish, dovish, neutral.</p></div>
+      <div style="background: #f8f6f3; border-radius: 8px; padding: 10px 12px; border-top: 4px solid var(--secondary-color);"><p style="font-size: 13pt;"><strong>3. Train it on labelled FOMC sentences;</strong> score it on sentences it never saw.</p></div>
+      <div style="background: #f8f6f3; border-radius: 8px; padding: 10px 12px; border-top: 4px solid var(--secondary-color);"><p style="font-size: 13pt;"><strong>4. Score every sentence</strong> in the minutes and average per meeting.</p></div>
+     </div>
+     <pre style="font-size: 11.5pt; background: #f7f7f7; border: 1px solid #e0e0e0; border-radius: 6px; padding: 10px 14px; margin: 12px 0 10px; line-height: 1.4;"><code>!pip install -q datasets transformers
+from datasets import load_dataset
+fomc = load_dataset("gtfintechlab/fomc_communication")   # 1,984 train + 496 test FOMC sentences
+# label: 0 = dovish, 1 = hawkish, 2 = neutral</code></pre>
+     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div style="background: #f8f6f3; border-radius: 8px; padding: 10px 14px; border-left: 4px solid var(--accent-color);"><p style="font-size: 13pt;"><strong>The bar to beat.</strong> Calling every test sentence neutral is right 247 times in 496 (49.8%). A model that does not beat that has learned nothing.</p></div>
+      <div style="background: #f8f6f3; border-radius: 8px; padding: 10px 14px; border-left: 4px solid var(--danger-color);"><p style="font-size: 13pt;"><strong>Two traps.</strong> FinBERT (<code>ProsusAI/finbert</code>) scores positive / negative / neutral, not hawkish / dovish. The authors' ready model, <code>gtfintechlab/FOMC-RoBERTa</code>, needs an access request reviewed every 14 days.</p></div>
+     </div>
+     <p style="font-size: 12pt; color: var(--muted-color); margin-top: 10px;">Data and labels: Shah, Paturi &amp; Chava (2023), &ldquo;Trillion Dollar Words,&rdquo; ACL. Licence CC BY-NC 4.0: fine for coursework. Train on Colab&rsquo;s free GPU (Runtime &rsaquo; Change runtime type &rsaquo; T4 GPU).</p>
+    </section>
+
+    <section id="option-d-start" style="padding: 36px 50px;">
+     <h2><i class="fa-solid fa-book-open" style="color: var(--accent-color);"></i> Reading: Option D, How to Start a Prompted LLM</h2>
+     <p style="font-size: 14pt; color: var(--muted-color); margin: 6px 0 12px;">No labels to start, but a score you cannot trust until you check it.</p>
+     <pre style="font-size: 11.5pt; background: #f7f7f7; border: 1px solid #e0e0e0; border-radius: 6px; padding: 10px 14px; margin: 0 0 12px; line-height: 1.4; white-space: pre-wrap;"><code>Label this sentence from FOMC minutes as HAWKISH, DOVISH or NEUTRAL.
+Answer with one word.
+HAWKISH means it points to tighter policy. Example: "Inflation remains well above our goal."
+DOVISH means it points to easier policy. Example: "The Committee is prepared to cut rates if needed."
+NEUTRAL means neither. Example: "The Committee will continue to monitor incoming data."
+Sentence: {one sentence}</code></pre>
+     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+      <div style="background: #f8f6f3; border-radius: 8px; padding: 10px 14px; border-top: 4px solid var(--secondary-color);"><p style="font-size: 13pt;"><strong>One sentence per call.</strong> Ask for one word back, so a script can read the answer.</p></div>
+      <div style="background: #f8f6f3; border-radius: 8px; padding: 10px 14px; border-top: 4px solid var(--accent-color);"><p style="font-size: 13pt;"><strong>Save every response.</strong> Temperature 0 and a fixed model version help, but they do not promise the same answer twice. The saved file is what makes your score reproducible.</p></div>
+      <div style="background: #f8f6f3; border-radius: 8px; padding: 10px 14px; border-top: 4px solid var(--success-color);"><p style="font-size: 13pt;"><strong>Check it before you trust it.</strong> Run it on the 496 labelled test sentences and report how often it agrees, against the 49.8% bar.</p></div>
+     </div>
+     <p style="font-size: 12pt; color: var(--muted-color); margin-top: 10px;">The example sentences in the prompt were written for this slide. Put the prompt and what you checked in your AI appendix. How an LLM produces its answer is Topic 25.</p>
+    </section>
+
 
    </div>
   </div>
