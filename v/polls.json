@@ -108,8 +108,9 @@
   "ch22-econ3916-poll-1": "22-1",
   "ch22-econ3916-poll-2": "22-3",
   "ch22-econ3916-poll-without-y": "22-2",
+  "ch23-econ3916-poll-guess-meeting": "23-2",
   "ch23-econ3916-poll1-informative-word": "23-1",
-  "ch23-econ3916-poll2-negative-word": "23-2",
+  "ch23-econ3916-poll2-negative-word": "23-3",
   "ch24-econ3916-poll1-lasso-bias": "24-1",
   "ch24-econ3916-poll2-cross-fitting": "24-2",
   "ch24-econ3916-poll3-method-choice": "24-3",
@@ -418,6 +419,10 @@
    "ch23-econ3916-poll1-informative-word"
   ],
   "23-2": [
+   "ch23-nlp-for-economists-text-as-data",
+   "ch23-econ3916-poll-guess-meeting"
+  ],
+  "23-3": [
    "ch23-nlp-for-economists-text-as-data",
    "ch23-econ3916-poll2-negative-word"
   ],

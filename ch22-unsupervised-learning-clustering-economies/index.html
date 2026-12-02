@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
  <head>
-<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=43910b14691c040fa3c0b44de121d98c">
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=a8c3c31cde2e498691c099534f61bc4a">
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Unsupervised Learning: Clustering Economies</title>
@@ -1739,6 +1739,17 @@ pca.explained_variance_ratio_.round(3)</code></pre><div class="mk-out mk-mono" s
 
   function go() { init_(); mean_(); scale_(); sil_(); k_(); evr_(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
+<script>
+// give the keyboard back to the deck after a slider is used (Master Mind, 1 Dec: a focused slider kept the clicker's PageDown)
+(function () {
+  function release() {
+    document.querySelectorAll('.reveal input[type=range]').forEach(function (r) {
+      ['change', 'pointerup'].forEach(function (ev) { r.addEventListener(ev, function () { r.blur(); }); });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', release); else release();
 })();
 </script>
 </body>
