@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=b787ecd3df46bb74842c3387c334791f">
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Quiz 2 Review — Topics 14-25 — ECON 3916</title>
+  <link href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="styles.css?v=20260526a" rel="stylesheet">
+  <style>
+   /* Top 11 Mistakes: items 10 and 11 ran off the bottom of the slide at 1280x720 */
+   .reveal #mistakes .mistakes-list { gap: 8px; }
+   .reveal #mistakes .mistake-item { padding-top: 8px; padding-bottom: 8px; }
+   .reveal #mistakes .mistake-item p { font-size: 12.5pt; line-height: 1.34; }
+   /* Practice MC: the keyed option's green edge shows only once the Answer box is revealed */
+   .reveal .detail-row:has(~ .mc-answer:not(.visible)) > .detail-card { border-left-color: var(--accent-color) !important; }
+   /* Practice MC, stepped: method, work, then the answer with a note under each wrong option */
+   .reveal .mc-step { margin-top: 8px; padding: 8px 14px; }
+   .reveal .mc-step p { font-size: 11.5pt; line-height: 1.4; margin: 3px 0 0; }
+   .reveal .mc-answer { border-left-color: var(--success-color); }
+   .reveal .opt-note { display: none; font-size: 10pt; color: var(--muted-color); margin: 3px 0 0; line-height: 1.3; font-style: italic; }
+   .reveal .detail-row:has(~ .mc-answer.visible) .opt-note { display: block; }
+   /* 2316-specific tweaks — slightly tighter detail cards because math takes space */
+   .reveal .formula-card .math { font-family: "Latin Modern Math", "STIX Two Math", serif; }
+   .reveal .detail-card li { font-size: 14.5pt; }
+   .reveal .detail-card .math, .reveal .formula-card .math { font-size: 1.02em; }
+   .reveal mjx-container { font-size: 1em !important; }
+
+   /* 3-section formula sheet — override 1116's 2-column grid (which has 6 sections) */
+   .reveal .formula-sheet { grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+   .reveal .formula-section td:first-child { width: 38%; font-size: 10pt; }
+   .reveal .formula-section .fml { font-size: 9.5pt; }
+   .reveal .formula-section h3 { font-size: 12pt; }
+
+   /* Shrink math inside narrow detail cards so long Lagrangians/MRTS expressions
+      don't overflow into neighboring cards. The 5-column layout gives ~256px per
+      card; some math (𝓛 = wL + rK + μ(q-f), MRTS_LK = MP_L/MP_K) is just over that
+      threshold at full size. */
+   .reveal .detail-card mjx-container { font-size: 0.92em !important; }
+   .reveal .detail-card { overflow-wrap: break-word; }
+
+   /* MathJax 3 emits SVG. An <svg> is a single atomic inline box, so
+      overflow-wrap cannot break it and a fixed font-size reduction only rescues
+      borderline cases — a genuinely long expression (e.g. the Ch 2 CS/PS
+      integrals) still spills past the card border and gets clipped. Constrain
+      the SVG itself so ANY expression scales proportionally down to fit
+      whatever column it lands in. Applied globally as a safety net. */
+   .reveal mjx-container[jax="SVG"] {
+     display: inline-block;   /* REQUIRED: on a plain inline box, max-width
+                                 resolves circularly against the shrink-to-fit
+                                 width and does nothing. inline-block makes it
+                                 resolve against the containing block instead. */
+     /* 4px absorbs sub-pixel rounding from reveal's fractional scale
+        transform when the viewport is narrower than the 1280 design width */
+     max-width: calc(100% - 4px);
+     vertical-align: middle;
+   }
+   .reveal mjx-container[jax="SVG"] > svg { max-width: 100%; height: auto; }
+   .reveal .detail-card li { overflow-wrap: anywhere; }
+
+   /* Mistakes slide has 12 items — 2 cols × 6 rows overflowed off the bottom.
+      3 cols × 4 rows fits all 12 with breathing room. Shrink font + tighten
+      padding so each cell stays compact. */
+   .reveal #mistakes .mistakes-list { grid-template-columns: 1fr 1fr 1fr; gap: 8px 10px; }
+   .reveal #mistakes .mistake-item { font-size: 9.5pt; padding: 7px 10px; line-height: 1.35; }
+   .reveal #mistakes .mistake-item .num-badge { width: 20px; height: 20px; font-size: 9pt; flex-shrink: 0; }
+   .reveal #mistakes .mistake-item mjx-container { font-size: 0.92em !important; }
+   .reveal #mistakes h2 { margin-bottom: 8px; font-size: 22pt; }
+  </style>
+ 
+    <style>
+      /* Fall 2026: the formula sheet gained a Ch 9 column when Test 1 grew to Ch 1-9.
+         Tighten the rows so the grid still fits one slide. */
+      #formulas .formula-section { padding: 9px 12px; }
+      #formulas .formula-section h3 { font-size: 12pt; margin-bottom: 6px; padding-bottom: 4px; }
+      #formulas .formula-section table { font-size: 9.5pt; }
+      #formulas .formula-section td { padding: 2.5px 4px; }
+      #formulas .formula-section .fml { font-size: 9pt; }
+      #formulas .formula-sheet { gap: 10px; }
+    </style>
+<style>
+  /* 3916 (as 5200) practice slides carry longer stems than 2316's: Method and Work side by side, slightly smaller type */
+  .reveal .step-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+  .reveal .step-row .mc-step { margin-top: 8px; }
+  .reveal section[id^="t"] .detail-card p { font-size: 11pt !important; line-height: 1.35; }
+  .reveal section[id^="t"] .detail-card { padding: 7px 12px; }
+  .reveal section[id^="t"] .detail-row { gap: 7px !important; }
+  .reveal section[id^="t"] .mc-step p { font-size: 10.5pt; line-height: 1.35; }
+  .reveal section[id^="t"] .opt-note { font-size: 9.5pt; line-height: 1.28; }
+  .reveal section[id^="t"] table { font-size: 10.5pt; margin: 4px 0; }
+  .reveal section[id^="t"] table td, .reveal section[id^="t"] table th { padding: 0 10px; line-height: 1.25; }
+  /* Quiz 2: twelve longer mistakes per slide */
+  .reveal section[id^="mistakes"] .mistake-item { padding: 6px 10px; }
+  .reveal section[id^="mistakes"] .mistake-item p { font-size: 12.5pt; line-height: 1.3; }
+  .reveal section[id^="mistakes"] .mistakes-list { gap: 8px; }
+</style>
+</head>
+ <body>
+  <div class="reveal">
+   <div class="slides">
+
+    <section id="title" data-state="is-section-divider"><div class="title-cover"><p class="label">ECON 3916 &bull; Applied Machine Learning for Economists</p>
+<h1>Quiz 2 Review</h1><p class="subtitle">Topics 14&ndash;25 &mdash; diagnostics, bias and variance, regularization, classification, model evaluation, trees, time series, clustering, text as data, Double ML and AI literacy.</p>
+<p class="meta">On Canvas &bull; opens <strong>Monday 14 December, 12:00am</strong> &bull; closes <strong>Sunday 20 December, 11:59pm ET</strong></p>
+<div style="margin-top: 18px;"><p class="author">Dr. Richeng Piao</p><p style="font-size: 12pt; color: var(--muted-color); margin-top: 4px;">Department of Economics &bull; Northeastern University</p></div></div></section>
+<section id="logistics"><h2><i class="fa-solid fa-clipboard-list" style="color: var(--accent-color);"></i> What to Expect on Quiz 2</h2><table class="info-table">
+<tr><td>Coverage</td><td>Topics 14&ndash;25, every topic, about two questions each.</td></tr>
+<tr><td>When</td><td>Opens <strong>Monday 14 December, 12:00am</strong>; closes <strong>Sunday 20 December, 11:59pm ET</strong>. Start by 11:09pm Sunday to have the full 50 minutes.</td></tr>
+<tr><td>Format</td><td><strong>25 questions, 50 points</strong>, all auto-graded: multiple choice, true/false, numerical answers and select-all-that-apply. <strong>No coding.</strong></td></tr>
+<tr><td>Time</td><td><strong>50 minutes</strong> once you start, <strong>one attempt</strong>. Budget about two minutes a question and come back to the numerical ones.</td></tr>
+<tr><td>Proctoring</td><td><span class="chip brown">REQUIRED</span> Respondus <strong>LockDown Browser + webcam</strong>, as for Quiz 1. If you have changed computers since then, take the ungraded <em>Practice Quiz &mdash; Set Up LockDown Browser</em> on Canvas first.</td></tr></table>
+<div class="tip-box"><span class="label">Big idea</span><p>Most questions ask what a result <em>means</em> and which method fits which job: what a residual plot says, why a test set beats in-sample fit, what a penalty does to a coefficient, which metric matches which cost, when a forecast can be trusted, and what a causal estimate does and does not claim. Practise saying that sentence, not only computing the number.</p></div></section>
+<section id="study-plan"><h2><i class="fa-solid fa-layer-group" style="color: var(--accent-color);"></i> Study Order &mdash; By Block</h2>
+<p style="font-size: 11.5pt; color: var(--muted-color); margin-bottom: 12px;">Short on time? Prioritise <strong style="color: var(--danger-color);">Blocks 5&ndash;6 (Topics 22&ndash;25)</strong>: they are the most recent, and you have had the least time to practise them. Each block is a summary slide, its review video, and two practice questions per topic with worked solutions. The practice-set PDF has three more per topic, none of them repeated here.</p>
+<div class="detail-card" style="margin-bottom: 8px; border-left-color: var(--gold-color);"><p><strong style="color: var(--primary-color);">Block 1 &mdash; Diagnostics and the bias-variance tradeoff</strong> &nbsp;<span class="chip amber" style="font-size: 9.5pt;">Topics 14&ndash;15</span> &nbsp;<span style="font-size: 10.5pt; color: var(--muted-color);">Block 1 review video &middot; 4 practice questions here, 6 more in the practice set</span></p></div><div class="detail-card" style="margin-bottom: 8px; border-left-color: var(--gold-color);"><p><strong style="color: var(--primary-color);">Block 2 &mdash; Regularization and classification</strong> &nbsp;<span class="chip amber" style="font-size: 9.5pt;">Topics 16&ndash;17</span> &nbsp;<span style="font-size: 10.5pt; color: var(--muted-color);">Block 2 review video &middot; 4 practice questions here, 6 more in the practice set</span></p></div><div class="detail-card" style="margin-bottom: 8px; border-left-color: var(--gold-color);"><p><strong style="color: var(--primary-color);">Block 3 &mdash; Evaluating classifiers and growing forests</strong> &nbsp;<span class="chip amber" style="font-size: 9.5pt;">Topics 18&ndash;19</span> &nbsp;<span style="font-size: 10.5pt; color: var(--muted-color);">Block 3 review video &middot; 4 practice questions here, 6 more in the practice set</span></p></div><div class="detail-card" style="margin-bottom: 8px; border-left-color: var(--gold-color);"><p><strong style="color: var(--primary-color);">Block 4 &mdash; Decomposing and forecasting time series</strong> &nbsp;<span class="chip amber" style="font-size: 9.5pt;">Topics 20&ndash;21</span> &nbsp;<span style="font-size: 10.5pt; color: var(--muted-color);">Block 4 review video &middot; 4 practice questions here, 6 more in the practice set</span></p></div><div class="detail-card" style="margin-bottom: 8px; border-left-color: var(--danger-color);"><p><strong style="color: var(--primary-color);">Block 5 &mdash; Clustering, PCA and text as data</strong> &nbsp;<span class="chip amber" style="font-size: 9.5pt;">Topics 22&ndash;23</span> &nbsp;<span style="font-size: 10.5pt; color: var(--muted-color);">Block 5 review video &middot; 4 practice questions here, 6 more in the practice set</span></p></div><div class="detail-card" style="margin-bottom: 8px; border-left-color: var(--danger-color);"><p><strong style="color: var(--primary-color);">Block 6 &mdash; Double ML and AI literacy</strong> &nbsp;<span class="chip amber" style="font-size: 9.5pt;">Topics 24&ndash;25</span> &nbsp;<span style="font-size: 10.5pt; color: var(--muted-color);">Block 6 review video &middot; 4 practice questions here, 6 more in the practice set</span></p></div></section>
+<section id="block1"><div class="chapter-header"><div class="chapter-num">B1</div><div class="chapter-title-pill">Diagnostics and the bias-variance tradeoff &middot; Topics 14&ndash;15</div></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;"><div class="detail-card"><p><strong style="color: var(--primary-color);">Standard errors, not estimates</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">Heteroscedasticity and clustered errors leave \(\hat\beta\) unbiased and break the standard error. HC3 left every California coefficient unchanged and moved AveRooms' \(t\) from &minus;11.23 to &minus;2.25. Use HC3 by default; cluster at the level where treatment was assigned.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">How little data is it standing on?</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">Ten of 20,640 block groups held 85.2% of the influence, and dropping them doubled the AveRooms coefficient. Report that concentration and say what the rows are. No diagnostic in Topic 14 detects an omitted confounder or a wrong functional form.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">Three errors, two you control</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">For squared error, EPE = bias&sup2; + variance + \(\sigma^2\). With \(\sigma = 0.55\) the floor was 0.3025 and the best model reached 0.3219. Training error always falls with flexibility, so it cannot choose a model; a widening train&ndash;validation gap signals overfitting.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">One split is one draw</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">200 splits of the same data gave a 2.4&times; spread in test error and picked the wrong degree 28% of the time. Cross-validate, print the SE, and take the simplest model within one SE of the best. Shuffled CV on time-ordered data inflated a Random Forest's score by 44.5% and OLS's by 11.6% over 40 draws.</p></div></div><div class="formula-card"><strong>Review video:</strong> Block 1 review video, on the Canvas Quiz 2 Prep page once posted. Then work the practice questions that follow; each reveals its method, its work and the answer, one click at a time.</div></section>
+<section id="t14-1"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">14</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Diagnostics and the bias-variance tradeoff &middot; Practice #1 &middot; Select all that apply</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> An analyst lists four problems that could affect an OLS regression. Which of them leave the coefficient estimate unbiased and damage only the standard error? Select all that apply.</p></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><div class="detail-card" style="border-left-color: var(--success-color);"><p style="font-size: 12pt;">&#9744; <strong>A)</strong> The spread of the residuals grows with the fitted value</p></div><div class="detail-card" style="border-left-color: var(--success-color);"><p style="font-size: 12pt;">&#9744; <strong>B)</strong> Workers in the same firm share a firm-wide shock in their errors</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;">&#9744; <strong>C)</strong> A confounder of x and y was left out of the model</p><p class="opt-note">Omitted variable bias moves the estimate itself. HC3 around a biased estimate gives a precise interval around the wrong value.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;">&#9744; <strong>D)</strong> The true relationship is curved and a straight line was fitted</p><p class="opt-note">A line fitted to a curve estimates a weighted average of slopes you did not intend. No covariance option fixes it; change the specification.</p></div></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>Use the deck's map of two kinds of failure. Problems with the error variance or covariance (the square \(E[\varepsilon\varepsilon' \mid X]\)) break inference. Problems with the conditional mean break the estimate.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>Funnel: unequal diagonal, so the SE only. Firm shocks: off-diagonal blocks, so the SE only. Omitted confounder and wrong functional form: the estimate converges to the wrong number, and every diagnostic in the chapter can pass while it does.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">A, B</strong> &nbsp; A and B: heteroscedasticity and clustered dependence damage only the standard error; an omitted confounder and a wrong functional form bias the estimate.</p></div></section>
+<section id="t14-2"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">14</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Diagnostics and the bias-variance tradeoff &middot; Practice #2 &middot; Multiple choice</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> A file of 3,000 U.S. counties is sorted by state, then county code. Regressing median rent on income gives Durbin&ndash;Watson 1.10 and a Breusch&ndash;Godfrey p-value of 0.000, although the data have no time dimension. What is the most likely reading?</p></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>A)</strong> The tests are invalid on cross-sectional data, so the results mean nothing</p><p class="opt-note">The deck says the tests worked perfectly. They measure correlation between adjacent rows, and here adjacent rows are counties in the same state.</p></div><div class="detail-card" style="border-left-color: var(--success-color);"><p style="font-size: 12pt;"><strong>B)</strong> Neighbouring rows are neighbouring places, so the tests picked up spatial dependence</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>C)</strong> The data hide a time trend, so the model needs lagged variables</p><p class="opt-note">There is no time ordering at all. Adding lags would model a dimension the data do not have.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>D)</strong> Heteroscedasticity is leaking into the autocorrelation statistics</p><p class="opt-note">Unequal variance does not create correlation between adjacent rows; the row order does.</p></div></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>A diagnostic answers the question it was built to answer. Durbin&ndash;Watson and Breusch&ndash;Godfrey measure correlation between residuals in adjacent rows, whatever the rows happen to be.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>Durbin&ndash;Watson near 2 means no first-order correlation; 1.10 is well below it. Counties in one state sit together in the file and share local conditions, so neighbouring residuals move together. Shuffling the rows would make it vanish, and shuffling is no fix: it hides real spatial dependence.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">B</strong> &nbsp; B: the rows are in geographic order, so the serial-correlation tests detected dependence between neighbouring counties.</p></div></section>
+<section id="t15-1"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">15</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Diagnostics and the bias-variance tradeoff &middot; Practice #3 &middot; Multiple choice</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> A demand-forecasting model has training MSE 0.52 and validation MSE 0.55. Both numbers are well above what the team needs. Your manager says it is overfitting and asks for a simpler model. What is the best diagnosis?</p></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>A)</strong> Overfitting: any gap between training and validation error means the model memorised</p><p class="opt-note">Overfitting shows as a wide gap, like degree 15's 0.25 against 0.45 in the deck. A gap of 0.03 looks like a rigid model that is simply bad.</p></div><div class="detail-card" style="border-left-color: var(--success-color);"><p style="font-size: 12pt;"><strong>B)</strong> Not overfitting: the gap is small, so the error is bias or the noise floor</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>C)</strong> Overfitting: validation error above training error always calls for a simpler model</p><p class="opt-note">Validation error is almost always a little higher. A simpler model treats variance, and variance is not the problem here; it would add bias.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>D)</strong> Leakage: validation error this close to training error means the folds leaked</p><p class="opt-note">Leakage inflates validation scores, but a small gap alone is no evidence of it. Underfit models also show small gaps.</p></div></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>Read the gap and the level separately. A widening gap between training and validation error is the signature of overfitting; a small gap with both errors high means bias or the irreducible floor.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>Gap 0.55 &minus; 0.52 = 0.03, about 6% of the training error. Simplifying adds bias and cannot help. To tell bias from the floor, add flexibility or new features and see whether validation error falls; if nothing lowers it, only better data on y can.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">B</strong> &nbsp; B: the gap is small, so the model is not overfitting; the error is bias or the noise floor, and a simpler model would make it worse.</p></div></section>
+<section id="t15-2"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">15</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Diagnostics and the bias-variance tradeoff &middot; Practice #4 &middot; Numerical answer</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> 10-fold cross-validation on one dataset gives the results below. Using the one-standard-error rule, which polynomial degree do you choose?<table><tr><th>degree</th><th>CV MSE</th><th>SE</th></tr><tr><td>1</td><td>0.612</td><td>0.041</td></tr><tr><td>2</td><td>0.410</td><td>0.030</td></tr><tr><td>3</td><td>0.382</td><td>0.025</td></tr><tr><td>4</td><td>0.371</td><td>0.028</td></tr><tr><td>6</td><td>0.368</td><td>0.031</td></tr><tr><td>8</td><td>0.390</td><td>0.044</td></tr></table></p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;">Your answer: <span style="display:inline-block;min-width:160px;border-bottom:1.5px solid var(--muted-color);">&nbsp;</span></p></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>One-SE rule: find the lowest CV MSE, add its own SE, and take the simplest model whose CV MSE is at or below that line. Inside the band the ordering is noise, and the simpler model has less variance.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>Lowest: degree 6 at 0.368, SE 0.031. Line: 0.368 + 0.031 = 0.399. Degrees 3 (0.382), 4 (0.371), 6 and 8 (0.390) are inside; degree 2 (0.410) is not. The simplest inside is degree 3.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">3 (exact)</strong> &nbsp; Degree 3: it is the simplest model within one SE of the best, since 0.382 &le; 0.368 + 0.031 = 0.399.</p></div></section>
+<section id="block2"><div class="chapter-header"><div class="chapter-num">B2</div><div class="chapter-title-pill">Regularization and classification &middot; Topics 16&ndash;17</div></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;"><div class="detail-card"><p><strong style="color: var(--primary-color);">The penalty replaces the search</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">With \(p = 500\) there are \(2^{500}\) subsets; one convex problem with a fee \(\lambda P(\boldsymbol\beta)\) is solvable. Ridge's \(\lambda\mathbf{I}\) makes \(\mathbf{X}'\mathbf{X}\) invertible even when \(p > n\). Standardise inside a pipeline: the fee charges coefficient size, which depends on units.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">A penalty is a belief</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">L1 (LASSO) assumes most coefficients are zero; L2 (Ridge) that many are small. On a sparse truth LASSO beat OLS 28&times; (test MSE 1.54 against 43.99); on a dense truth it came last. It kept 44 variables to find 10: the list is a hypothesis.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">Log-odds, odds, probability</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">A logit coefficient is a change in log-odds, and \(e^{\beta}\) multiplies the odds: &minus;0.8354 gives &times;0.434 per point of spread. The probability moves by \(\beta p(1-p)\), so it depends on the start: 21 points near \(p = 0.48\), 2.5 near 0.03.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">Accuracy hides, costs decide</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">At a 6.9% base rate, &lsquo;always no&rsquo; scores 93.1%; the model matched it and caught 0 of 36. Score with Brier (0.0615 against 0.0688) beside AUC (0.811). Set the cutoff from costs, \(t^* = C_{FP}/(C_{FP}+C_{FN})\), instead of the default 0.5.</p></div></div><div class="formula-card"><strong>Review video:</strong> Block 2 review video, on the Canvas Quiz 2 Prep page once posted. Then work the practice questions that follow; each reveals its method, its work and the answer, one click at a time.</div></section>
+<section id="t16-1"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">16</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Regularization and classification &middot; Practice #1 &middot; Multiple choice</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> You fit LASSO to predict crop yield from rainfall in millimetres (0&ndash;3,000) and average temperature in &deg;C (0&ndash;40), and skip <code>StandardScaler</code>. Both matter about equally across their ranges. Which is more likely to be shrunk to zero?</p></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>A)</strong> Rainfall, because its large values bring a large penalty</p><p class="opt-note">This reverses the mechanism. The penalty charges the coefficient, and a variable in large units has a small coefficient, so rainfall is cheap to keep.</p></div><div class="detail-card" style="border-left-color: var(--success-color);"><p style="font-size: 12pt;"><strong>B)</strong> Temperature, because its small units need a large coefficient, which the penalty charges heavily</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>C)</strong> Neither: like OLS, LASSO gives the same fit whatever the units</p><p class="opt-note">OLS is scale-invariant; penalised regression is not, because the fee is on coefficient size. That is why standardising is mandatory.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>D)</strong> Both, with the intercept absorbing their effects</p><p class="opt-note">Nothing in the setup favours dropping both; the unit difference makes one cheap to keep and the other expensive.</p></div></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>The LASSO fee is \(\lambda\sum_j|\beta_j|\). For the same fitted contribution, a variable measured in large units needs a small coefficient, so the fee for it is small.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>Rainfall spans 0&ndash;3,000 and temperature 0&ndash;40, a ratio of 3,000/40 = 75. For equal effects across those ranges, temperature's coefficient is about 75 times rainfall's, so it pays about 75 times the fee. Lab 16's Challenge: one true predictor &times;1,000, no scaler, and LASSO missed 3 of the 5 true ones.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">B</strong> &nbsp; B: temperature, because its small units force a large coefficient and the L1 fee charges coefficient size.</p></div></section>
+<section id="t16-2"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">16</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Regularization and classification &middot; Practice #2 &middot; Numerical answer</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> A true coefficient is 1.0. An unbiased estimator of it has standard error 2.0. You shrink every estimate to 60% of its value. What is the mean squared error (bias&sup2; + variance) of the shrunk estimator?</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;">Your answer: <span style="display:inline-block;min-width:160px;border-bottom:1.5px solid var(--muted-color);">&nbsp;</span></p></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>MSE = bias&sup2; + variance. Multiplying an estimator by c multiplies its mean by c and its variance by c&sup2;.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>Mean 0.6 &times; 1.0 = 0.6, so bias = &minus;0.4 and bias&sup2; = 0.16. SE 0.6 &times; 2.0 = 1.2, so variance = 1.44. MSE = 0.16 + 1.44 = 1.60, against 0 + 2.0&sup2; = 4.00 unshrunk. Bias rose a little; variance fell a lot.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">1.6 (accepted within &plusmn;0.01)</strong> &nbsp; 1.60: bias&sup2; 0.16 plus variance 1.44, well below the unbiased estimator's 4.00.</p></div></section>
+<section id="t17-1"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">17</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Regularization and classification &middot; Practice #3 &middot; Numerical answer</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> A telecom has 1,000 customers, and 80 of them cancel next month. At a 0.20 threshold its churn model flags 150 customers: 50 who cancel and 100 who stay. What is the model's accuracy at this threshold, in percent?</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;">Your answer: <span style="display:inline-block;min-width:160px;border-bottom:1.5px solid var(--muted-color);">&nbsp;</span></p></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>Accuracy = (TP + TN)/n. Get TN from the customers who stay, minus the false alarms.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>TP = 50. Customers who stay: 1,000 &minus; 80 = 920, so TN = 920 &minus; 100 = 820. Accuracy = (50 + 820)/1,000 = 87.0%. The rule &lsquo;nobody cancels&rsquo; scores 920/1,000 = 92.0% and catches none of the 80; this model catches 50 (recall 62.5%). Catching more lowered accuracy.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">87.0 (accepted within &plusmn;0.1)</strong> &nbsp; 87.0%: (50 caught + 820 left alone)/1,000, below the 92.0% that flagging nobody scores.</p></div></section>
+<section id="t17-2"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">17</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Regularization and classification &middot; Practice #4 &middot; Multiple choice</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> An insurer's model gives each claim a probability of fraud. Auditing a genuine claim costs USD 300; paying a fraudulent claim without an audit costs USD 2,700. With calibrated probabilities, above what probability should a claim be audited?</p></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><div class="detail-card" style="border-left-color: var(--success-color);"><p style="font-size: 12pt;"><strong>A)</strong> 0.10</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>B)</strong> 0.11</p><p class="opt-note">This is 300/2,700, the ratio of the two costs. The threshold divides by their sum, 3,000.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>C)</strong> 0.50</p><p class="opt-note">0.5 is the library default, which assumes the two errors cost the same. Here a miss costs nine times as much.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>D)</strong> 0.90</p><p class="opt-note">Costs swapped: 2,700/3,000 would be the threshold if the false alarm were the expensive error.</p></div></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>Audit when the expected cost of saying no, \(p\,C_{FN}\), exceeds that of saying yes, \((1-p)\,C_{FP}\). This rearranges to \(p > C_{FP}/(C_{FP}+C_{FN})\).</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>False positive (auditing a genuine claim) = 300. False negative (missing a fraud) = 2,700. t* = 300/3,000 = 0.10. Only the ratio, 1 to 9, matters.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">A</strong> &nbsp; A, 0.10: t* = 300/(300 + 2,700), because a missed fraud costs nine times an unneeded audit.</p></div></section>
+<section id="block3"><div class="chapter-header"><div class="chapter-num">B3</div><div class="chapter-title-pill">Evaluating classifiers and growing forests &middot; Topics 18&ndash;19</div></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;"><div class="detail-card"><p><strong style="color: var(--primary-color);">Denominator first</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">Recall \(TP/(TP+FN)\) and FPR \(FP/(FP+TN)\) divide by the truth and belong to the model; precision \(TP/(TP+FP)\) divides by alarms and moves with the base rate. Report the base rate first: a never-fire model scored 93.1% on 6.9% recession months.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">Ranking is not level</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">AUC is the share of positive-negative pairs ranked correctly (0.811) and ignores any order-preserving change. It cannot see calibration: in the 21 months the model said 33%, 0% happened. A band table of predicted against realised finds it.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">A cutoff is a price</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">\(t^* = C_{FP}/(C_{FP}+C_{FN})\), so a cutoff asserts \(C_{FP}/C_{FN} = t/(1-t)\). 0.1 says a miss is 9 times worse; 0.5 says 1 to 1. At 10:1 the default 0.5 cost 2.01 times the chosen cutoff in Lab 18.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">Trees memorise, forests average</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">An unlimited tree scored R&sup2; 1.00 on its training rows, 0.62 held out. A forest bootstraps rows and can hide features: \(\mathrm{Var} = \rho\sigma^2 + (1-\rho)\sigma^2/B\), so lowering \(\rho\) beats adding trees. Lab 19: bagging 0.80, hiding half the features 0.81, ridge 0.58. Importance is predictive, never causal.</p></div></div><div class="formula-card"><strong>Review video:</strong> Block 3 review video, on the Canvas Quiz 2 Prep page once posted. Then work the practice questions that follow; each reveals its method, its work and the answer, one click at a time.</div></section>
+<section id="t18-1"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">18</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Evaluating classifiers and growing forests &middot; Practice #1 &middot; Numerical answer</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> A hospital calls a discharged patient back whenever the model's predicted readmission probability is 0.25 or more. Taking the probabilities at face value, how many times costlier than a needless call does this cutoff treat a missed readmission? Enter a number.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;">Your answer: <span style="display:inline-block;min-width:160px;border-bottom:1.5px solid var(--muted-color);">&nbsp;</span></p></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>Run the cost rule backwards. The optimal cutoff is \(t^* = C_{FP}/(C_{FP}+C_{FN})\), so any cutoff you ship asserts \(C_{FP}/C_{FN} = t/(1-t)\).</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>\(t/(1-t) = 0.25/0.75 = 1/3\). A needless call costs one third of a miss, so a missed readmission is treated as 3 times costlier. Compare the deck: 0.2 asserts 4 times, 0.1 asserts 9 times, 0.5 asserts 1 to 1.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">3.0 (exact)</strong> &nbsp; 3: a cutoff of 0.25 asserts \(C_{FP}/C_{FN} = 0.25/0.75 = 1/3\), so a miss counts three times a false alarm.</p></div></section>
+<section id="t18-2"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">18</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Evaluating classifiers and growing forests &middot; Practice #2 &middot; Multiple choice</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> A fraud model has recall 0.80 and false positive rate 0.10 at its cutoff. In market A, 10% of transactions are fraud and its precision is 0.47. Moved unchanged to market B, where 1% are fraud, its precision is 0.07. The manager says the model degraded. What is the right reading?</p></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>A)</strong> The model degraded in market B and should be retrained there</p><p class="opt-note">Recall and FPR are the same 0.80 and 0.10 in both markets, so the model ranks and flags exactly as before. Only how common fraud is changed.</p></div><div class="detail-card" style="border-left-color: var(--success-color);"><p style="font-size: 12pt;"><strong>B)</strong> Nothing about the model changed: precision divides by the alarms, so it falls with the base rate</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>C)</strong> Precision fell because the model's recall must have fallen in market B</p><p class="opt-note">The stem holds recall at 0.80 in both markets. The fall comes from false alarms: 0.099 of all transactions in B against 0.008 true alarms.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>D)</strong> Report accuracy instead, because accuracy does not depend on the base rate</p><p class="opt-note">Accuracy moves with the base rate too: a model that never fires scores 99% in market B. Report the base rate beside precision instead.</p></div></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>Write each alarm count as a share of all transactions. True alarms = recall &times; base rate; false alarms = FPR &times; (1 &minus; base rate); precision = true / (true + false).</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>Market A: 0.80 &times; 0.10 = 0.080 true, 0.10 &times; 0.90 = 0.090 false, precision 0.080/0.170 = 0.47. Market B: 0.80 &times; 0.01 = 0.008 true, 0.10 &times; 0.99 = 0.099 false, precision 0.008/0.107 = 0.07. Same model, rarer event.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">B</strong> &nbsp; B: the model is unchanged; precision fell from 0.47 to 0.07 only because fraud became ten times rarer, which is why precision is always reported with the base rate.</p></div></section>
+<section id="t19-1"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">19</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Evaluating classifiers and growing forests &middot; Practice #3 &middot; Numerical answer</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> A node holds 200 loans: 100 defaulted, 100 repaid. A split sends 120 loans left (90 defaulted, 30 repaid) and 80 right (10 defaulted, 70 repaid). By how much does the split lower the weighted Gini impurity? Enter a number to four decimal places.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;">Your answer: <span style="display:inline-block;min-width:160px;border-bottom:1.5px solid var(--muted-color);">&nbsp;</span></p></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>Gini \(G = 1 - \sum p_k^2\). The reduction is the parent's Gini minus the children's Gini weighted by their share of the rows.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>Parent: \(1 - (0.5^2 + 0.5^2) = 0.5\). Left: \(1 - (0.75^2 + 0.25^2) = 0.375\). Right: \(1 - (0.125^2 + 0.875^2) = 0.21875\). Weighted: 0.6 &times; 0.375 + 0.4 &times; 0.21875 = 0.3125. Reduction: 0.5 &minus; 0.3125 = 0.1875.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">0.1875 (accepted within &plusmn;0.002)</strong> &nbsp; 0.1875: the split takes weighted Gini from 0.5 to 0.3125.</p></div></section>
+<section id="t19-2"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">19</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Evaluating classifiers and growing forests &middot; Practice #4 &middot; Multiple choice</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> On Lab 19's California data, a tree with no depth limit scores R&sup2; 1.00 on its 16,512 training rows and 0.62 on held-out rows. A random forest scores 0.97 and 0.80. What does the tree's 1.00 tell you?</p></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>A)</strong> The tree is the best of the models, since it fits the data perfectly</p><p class="opt-note">A score on the training rows is not evidence. On rows it never saw, the tree scores 0.62, below the forest's 0.80.</p></div><div class="detail-card" style="border-left-color: var(--success-color);"><p style="font-size: 12pt;"><strong>B)</strong> It has memorised the sample: 15,870 leaves for 16,512 rows; the gap to 0.62 is variance</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>C)</strong> The tree has high bias, which more depth would fix</p><p class="opt-note">Zero training error is the opposite of bias. More depth is what produced the memorising; limiting depth reduces variance.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>D)</strong> The forest overfits more, because its training score is also far above its test score</p><p class="opt-note">Its gap, 0.97 vs 0.80, is smaller, and its test score is the highest. Only held-out scores compare models.</p></div></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>Compare models on rows they never saw. A large train-test gap signals variance; a training score near 1 from a flexible model signals memorising.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>Tree: 1.00 &minus; 0.62 = 0.38 gap, with almost one row per leaf (15,870 of 16,512). Forest: 0.97 &minus; 0.80 = 0.17 gap, and the best held-out score. Ridge scores 0.58 held out: stable, too simple.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">B</strong> &nbsp; B: the perfect training score is memorising; the held-out 0.62 is the real score, and the 0.38 gap is variance.</p></div></section>
+<section id="block4"><div class="chapter-header"><div class="chapter-num">B4</div><div class="chapter-title-pill">Decomposing and forecasting time series &middot; Topics 20&ndash;21</div></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;"><div class="detail-card"><p><strong style="color: var(--primary-color);">Only the residual is news</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">Trend, seasonal, residual; take logs when the swing grows with the level. STL with <code>robust=True</code> kept April 2020 in the residual (&minus;20.9%). December 2019: seasonal +11.7%, residual +0.2%, so an ordinary month. Never shuffle: use expanding or sliding windows.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">Run both tests</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">ADF null: unit root. KPSS null: stationary. Read the 2&times;2 table: both reject means add a trend and re-test. Real GDP levels: ADF p 0.995, KPSS p 0.010; after one difference both say stationary, so GDP is I(1).</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">Box-Jenkins is a loop</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">Identify (AR: PACF cuts off; MA: ACF cuts off), estimate, diagnose with Ljung-Box, forecast. auto_arima chose ARIMA(0,1,2) by searching orders by AIC; reading the ACF/PACF and the diagnosis are still yours. On <code>resid()[1:]</code> it fails at lag 12 (p 0.0033); with element 0 left in, p reads 1.0000.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">Compared to what?</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">MASE below 1 beats naive only at matching horizons: one fit, 1 to 24 months ahead, gave 1.268; refitting monthly, one month ahead, gave 0.495 of naive's error. Prophet's changepoints stop at 80% of training, so it missed the 2021&ndash;22 surge.</p></div></div><div class="formula-card"><strong>Review video:</strong> Block 4 review video, on the Canvas Quiz 2 Prep page once posted. Then work the practice questions that follow; each reveals its method, its work and the answer, one click at a time.</div></section>
+<section id="t20-1"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">20</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Decomposing and forecasting time series &middot; Practice #1 &middot; Multiple choice</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> A multiplicative decomposition of a store's monthly sales gives, for November: trend 200 thousand, seasonal factor 1.08, residual factor 0.97. Sales came in at 209.5 thousand, 4.8% above trend. The regional manager calls it a strong month. What is the right reading?</p></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>A)</strong> Strong: sales were 9.5 thousand above trend</p><p class="opt-note">That reads the seasonal bump as performance, the most common misreading of a decomposition. A normal November would have been 216 thousand.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>B)</strong> As expected: November always runs 8% above trend</p><p class="opt-note">The 8% is the expected part, but sales did not reach it. The residual, 0.97, says this November missed.</p></div><div class="detail-card" style="border-left-color: var(--success-color);"><p style="font-size: 12pt;"><strong>C)</strong> Weak: sales were about 3% below what a normal November at this trend gives</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>D)</strong> Cannot say without October's sales</p><p class="opt-note">The decomposition already gives the trend and the normal November effect; no neighbouring month is needed.</p></div></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>Observed = trend &times; seasonal &times; residual. Trend &times; seasonal is what a normal month at this level gives; only the residual is news.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>Expected: 200 &times; 1.08 = 216.0 thousand. Observed: 216.0 &times; 0.97 = 209.5 thousand. Above trend by 9.5/200 = 4.8%, but 3% below expected. Same logic as December 2019 retail sales: +11.7% seasonal, +0.2% residual, as expected.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">C</strong> &nbsp; C: the 8% November bump was expected; sales missed it by 3%, so the month was weak.</p></div></section>
+<section id="t20-2"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">20</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Decomposing and forecasting time series &middot; Practice #2 &middot; Matching</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> You run ADF (null: unit root) and KPSS (null: stationary) on a series. Match each pair of results to what you do. One option on the right is not used.</p></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 11.5pt; margin: 3px 0;"><strong>1.</strong> ADF rejects; KPSS does not reject</p><p style="font-size: 11.5pt; margin: 3px 0;"><strong>2.</strong> ADF does not reject; KPSS rejects</p><p style="font-size: 11.5pt; margin: 3px 0;"><strong>3.</strong> Both reject</p><p style="font-size: 11.5pt; margin: 3px 0;"><strong>4.</strong> Neither rejects</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 11.5pt; margin: 3px 0;"><strong>A)</strong> Non-stationary: difference it</p><p style="font-size: 11.5pt; margin: 3px 0;"><strong>B)</strong> Inconclusive: get more data or another test</p><p style="font-size: 11.5pt; margin: 3px 0;"><strong>C)</strong> Difference twice to be safe</p><p style="font-size: 11.5pt; margin: 3px 0;"><strong>D)</strong> Stationary: model it as it is</p><p style="font-size: 11.5pt; margin: 3px 0;"><strong>E)</strong> Conflict: add a trend term and re-test; do not difference</p></div></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>The two tests have opposite nulls, so read them as a pair in the 2&times;2 table.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>Agreement on stationary: model as is. Agreement on unit root: difference it (real GDP levels: ADF p 0.995, KPSS p 0.010). Both reject: a conflict, often a trend or a break; re-test with a trend term, do not difference. Neither rejects: low power or short sample; inconclusive. Differencing twice is over-differencing.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">1&rarr;D; 2&rarr;A; 3&rarr;E; 4&rarr;B</strong> &nbsp; Stationary, difference it, add a trend term and re-test, inconclusive: the pair, not one test, decides.</p></div></section>
+<section id="t21-1"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">21</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Decomposing and forecasting time series &middot; Practice #3 &middot; Multiple choice</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> A differenced series has a PACF with large spikes at lags 1, 2 and 3 and inside the band from lag 4 on, and an ACF that declines gradually over many lags. Which model does the identification table point to?</p></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><div class="detail-card" style="border-left-color: var(--success-color);"><p style="font-size: 12pt;"><strong>A)</strong> AR(3)</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>B)</strong> MA(3)</p><p class="opt-note">That reads the plots the wrong way round. MA(q) has the ACF cutting off after q and the PACF decaying.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>C)</strong> ARMA(3, 3)</p><p class="opt-note">ARMA shows both plots decaying. Here the PACF cuts off cleanly, so a pure AR term is the start.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>D)</strong> A seasonal term at lag 12</p><p class="opt-note">Nothing in the description points to lag 12; the spikes are at the first three lags.</p></div></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>AR(p): ACF decays, PACF cuts off after p. MA(q): ACF cuts off after q, PACF decays. ARMA: both decay; start small and compare AIC.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>PACF cuts off after lag 3 and stays inside \(\pm 1.96/\sqrt{T}\); ACF decays geometrically. That is the AR row with p = 3. Mixing up the two plots is the most common identification mistake.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">A</strong> &nbsp; A: a PACF that cuts off after lag 3 with a decaying ACF is the signature of AR(3).</p></div></section>
+<section id="t21-2"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">21</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Decomposing and forecasting time series &middot; Practice #4 &middot; Numerical answer</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> A demand forecast covers two days. Day 1: actual 40 units, forecast 100. Day 2: actual 100 units, forecast 40. Each day misses by 60 units. What is the MAPE over the two days, in percent? Enter a number.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;">Your answer: <span style="display:inline-block;min-width:160px;border-bottom:1.5px solid var(--muted-color);">&nbsp;</span></p></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>MAPE averages \(|y_t - \hat y_t| / y_t \times 100\). The actual value is the denominator, so the same miss counts differently.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>Day 1 (over-forecast): 60/40 = 150%. Day 2 (under-forecast): 60/100 = 60%. MAPE = (150 + 60)/2 = 105%. The over-forecast costs two and a half times as much for the same 60 units. Under-forecasting is capped at 100%; over-forecasting is not. A model tuned on MAPE learns to forecast low.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">105.0 (accepted within &plusmn;0.5)</strong> &nbsp; 105%: the over-forecast day scores 150% and the under-forecast day 60%, which is the asymmetry that pushes MAPE-tuned forecasts low.</p></div></section>
+<section id="block5"><div class="chapter-header"><div class="chapter-num">B5</div><div class="chapter-title-pill">Clustering, PCA and text as data &middot; Topics 22&ndash;23</div></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;"><div class="detail-card"><p><strong style="color: var(--primary-color);">K-Means is a mean machine</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">Assign each point to its nearest centroid, move each centroid to its cluster's mean, repeat. WCSS falls every step but stops at a local minimum. The centroid is a mean, breakdown point \(1/n\), so standardize first and check small clusters for outliers.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">Choosing K, drawing with PCA</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">Elbow, then silhouette \(s(i) = (b-a)/\max(a,b)\): Lab 22 peaks at 0.27 at K = 2, against about 0.10 for shuffled data. PCA builds blends of all ten indicators by variance; two components keep 54.8%, enough to draw the clusters.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">TF-IDF: frequent here, rare elsewhere</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">\(\text{TF} \times \ln(|D|/df)\), with TF a share of the document's tokens. Lab 23: 243 sets of minutes, 213 distinct texts. IDF: tapering (13 meetings) 2.93, recession (87) 1.03, inflation (all 243) 0. Compare one word across meetings by its share.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">Word lists need the right domain</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">In 10-K filings, 73.8% of the Harvard list's negative-word counts come from words not negative in finance; Loughran-McDonald does not count them as negative. Lab 23's lists still score &ldquo;not good&rdquo; as positive and stayed positive through the 2022 hikes.</p></div></div><div class="formula-card"><strong>Review video:</strong> Block 5 review video, on the Canvas Quiz 2 Prep page once posted. Then work the practice questions that follow; each reveals its method, its work and the answer, one click at a time.</div></section>
+<section id="t22-1"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">22</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Clustering, PCA and text as data &middot; Practice #1 &middot; Numerical answer</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> A K-Means cluster holds 20 economies whose GDP per capita averages USD 8,000. A microstate with GDP per capita of USD 900,000 joins the cluster. What is the new centroid's GDP per capita, in USD? Round to the nearest dollar.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;">Your answer: <span style="display:inline-block;min-width:160px;border-bottom:1.5px solid var(--muted-color);">&nbsp;</span></p></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>A centroid is the mean of its members, so it inherits the mean's breakdown point of \(1/n\): one extreme member can drag it anywhere.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>New total: 20 &times; 8,000 + 900,000 = 1,060,000. Divide by 21 members: 1,060,000 &divide; 21 = 50,476. One economy moved the centroid 6.3 times higher, and the other 20 may now sit closer to another cluster's centroid.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">50476.0 (accepted within &plusmn;1)</strong> &nbsp; About USD 50,476: one extreme member out of 21 lifts the centroid 6.3-fold, because a centroid is a mean.</p></div></section>
+<section id="t22-2"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">22</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Clustering, PCA and text as data &middot; Practice #2 &middot; Multiple choice</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> An analyst runs K-Means with K = 4 on 300 customers and gets a mean silhouette of 0.42. She wants to report four real customer segments. What should she do before making that claim?</p></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>A)</strong> Nothing: any silhouette above 0 shows the groups are real</p><p class="opt-note">Above 0 only means dots sit nearer their own group on average. In class, dots with no groups at all scored 0.4 to 0.5 at K = 4.</p></div><div class="detail-card" style="border-left-color: var(--success-color);"><p style="font-size: 12pt;"><strong>B)</strong> Compare 0.42 with the silhouette of shuffled, structureless data of the same shape</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>C)</strong> Compute the R&sup2; of the clustering against each customer's spending</p><p class="opt-note">With no y there is no R&sup2; to compute. Unsupervised learning scores groups with WCSS and the silhouette instead.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>D)</strong> Rerun with K = 10, since the silhouette rises as K grows</p><p class="opt-note">The silhouette can move either way as K grows. Lab 22: 0.27 at K = 2, 0.19 at K = 3, 0.21 at K = 4.</p></div></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>K-Means always returns exactly K groups, so its score needs a benchmark: the silhouette that data with no structure, of the same shape, would get.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>Shuffle each column on its own to destroy any grouping, rerun K-Means at K = 4 and compare. Random dots in class scored 0.4 to 0.5; Lab 22's shuffled indicators scored about 0.10 against 0.27 for the real economies. Only a clear gap over the benchmark supports real segments.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">B</strong> &nbsp; B: a silhouette means little until it is compared with what structureless data of the same shape scores.</p></div></section>
+<section id="t23-1"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">23</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Clustering, PCA and text as data &middot; Practice #3 &middot; Multiple choice</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> The word &ldquo;unemployment&rdquo; appears 90 times in meeting A's minutes (6,000 tokens) and 72 times in meeting B's (4,000 tokens). Which meeting gave the word a larger share of its text, and what settles it?</p></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>A)</strong> Meeting A, because 90 is more than 72</p><p class="opt-note">A raw count says as much about length as about attention, and meeting A is 1.5 times as long.</p></div><div class="detail-card" style="border-left-color: var(--success-color);"><p style="font-size: 12pt;"><strong>B)</strong> Meeting B, because 72 of 4,000 is a larger share than 90 of 6,000</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>C)</strong> Meeting A, because the word's IDF is higher in the longer document</p><p class="opt-note">IDF is one number per word for the whole corpus, the same in both meetings.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>D)</strong> Neither can be ranked until each meeting's IDF is computed</p><p class="opt-note">IDF is the same for both meetings, so it cannot change which used the word more. Compare one word across meetings by its share.</p></div></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>Compare one word across documents by its term frequency: the count divided by the document's tokens. IDF ranks different words within a document; for a given word it is the same in every document.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>A: 90 &divide; 6,000 = 0.015 = 1.5%. B: 72 &divide; 4,000 = 0.018 = 1.8%. B used the word more by share although A used it more often. Lab 23's minutes run from 1,991 to 8,510 tokens, so length matters.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">B</strong> &nbsp; B: its share is 1.8% against 1.5%, and IDF cannot settle it because it is the same number for both meetings.</p></div></section>
+<section id="t23-2"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">23</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Clustering, PCA and text as data &middot; Practice #4 &middot; Numerical answer</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> Lab 23's corpus has 243 sets of FOMC minutes. A word appears in 27 of them. Using the deck's formula with the natural log, what is the word's IDF? Give two decimals.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;">Your answer: <span style="display:inline-block;min-width:160px;border-bottom:1.5px solid var(--muted-color);">&nbsp;</span></p></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>\(\text{IDF}(t) = \ln\frac{|D|}{df(t)}\): the natural log of all documents over the documents that use the word. The rarer the word, the larger its IDF.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>243 &divide; 27 = 9; ln 9 = 2.197, so 2.20. Log base 10 would give 0.95, a slip the lab's check names. For scale: tapering, in 13 meetings, 2.93; pandemic, in 43, 1.73; recession, in 87, 1.03; inflation, in all 243, 0.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">2.2 (accepted within &plusmn;0.01)</strong> &nbsp; 2.20: ln(243/27) = ln 9, between pandemic's 1.73 and tapering's 2.93, because the word is rarer than pandemic and more common than tapering.</p></div></section>
+<section id="block6"><div class="chapter-header"><div class="chapter-num">B6</div><div class="chapter-title-pill">Double ML and AI literacy &middot; Topics 24&ndash;25</div></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;"><div class="detail-card"><p><strong style="color: var(--primary-color);">Double ML: partial out, then regress</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">Predict Y from X and D from X with ML, keep the leftovers, regress leftover on leftover. Lab 24's simulation: naive LASSO 6.12, Double ML 4.99, truth 5.00. Cross-fitting trains on four folds, predicts the fifth, then stacks every leftover for one slope.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">The 401(k) answer, and who gains</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">Raw gap USD 19,559; Double ML USD 8,633 (95% CI 6,077 to 11,189), a weighted average of household effects. Quartiles: 4,213 / 3,421 / 6,991 / 19,084, and only Q4 stands apart. LaLonde: 1,237 / 1,228 / 1,525 against the experiment's 1,794.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">LLMs predict tokens; RAG retrieves</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">An LLM computes \(P(w_{t+1} \mid w_1, \ldots, w_t)\), with no fact database behind it. RAG chunks documents, embeds them, retrieves the closest by cosine similarity, then generates. How retrieval was built moved FinanceBench accuracy from 19% to 50%.</p></div><div class="detail-card"><p><strong style="color: var(--primary-color);">Verify like an economist</strong></p><p style="font-size: 11.5pt; margin-top: 4px;">Source, consistency, adversarial testing, reproduction. Clever Hans got 50 of 56 right when he could see his questioner and 2 of 35 in blinkers: ask without hinting. METR developers were measured 19% slower while feeling 20% faster.</p></div></div><div class="formula-card"><strong>Review video:</strong> Block 6 review video, on the Canvas Quiz 2 Prep page once posted. Then work the practice questions that follow; each reveals its method, its work and the answer, one click at a time.</div></section>
+<section id="t24-1"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">24</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Double ML and AI literacy &middot; Practice #1 &middot; Multiple choice</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> In Lab 24's cross-fitting, the five folds alone give slopes of USD 6,507, 7,763, 5,061, 9,645 and 14,033. Their average is USD 8,602, yet Double ML reports USD 8,633. Why do the two differ?</p></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><div class="detail-card" style="border-left-color: var(--success-color);"><p style="font-size: 12pt;"><strong>A)</strong> Double ML stacks all 9,915 leftover pairs and fits one slope</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>B)</strong> Double ML refits the forests on all the data before the final slope</p><p class="opt-note">Refitting on all rows would let models predict households they saw, which cross-fitting exists to prevent.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>C)</strong> The fold average is the correct estimate; 8,633 carries rounding error</p><p class="opt-note">The lab rebuilds 8,633.21 by hand from the stacked leftovers, matching DoubleML to the cent.</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;"><strong>D)</strong> Double ML drops the noisiest fold, fold 5, before averaging</p><p class="opt-note">Every fold counts. Dropping fold 5 and averaging the other four would give 7,244.</p></div></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>Cross-fitting: each round trains the Y-model and D-model on 7,932 households and predicts the other 1,983. After five rounds every household has a leftover pair, and the estimate is one slope through all of them.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>Fold average: (6,507 + 7,763 + 5,061 + 9,645 + 14,033) &divide; 5 = 43,009 &divide; 5 = 8,601.8. Stacked: 5 &times; 1,983 = 9,915 pairs and one slope, 8,633. One fold alone says anything from 5,061 to 14,033.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">A</strong> &nbsp; A: Double ML pools all 9,915 leftover pairs into one regression instead of averaging the five fold slopes.</p></div></section>
+<section id="t24-2"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">24</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Double ML and AI literacy &middot; Practice #2 &middot; Select all that apply</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> Lab 24 estimates the 401(k) effect within each income quartile, in USD with 95% intervals. Which statements does the table support? Select all that apply.<table><tr><th>Quartile</th><th>Effect</th><th>95% interval</th></tr><tr><td>Q1</td><td>4,213</td><td>2,084 to 6,342</td></tr><tr><td>Q2</td><td>3,421</td><td>969 to 5,873</td></tr><tr><td>Q3</td><td>6,991</td><td>3,400 to 10,582</td></tr><tr><td>Q4</td><td>19,084</td><td>11,178 to 26,989</td></tr></table></p></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;">&#9744; <strong>A)</strong> The effect rises steadily with income, from Q1 to Q4</p><p class="opt-note">Q2 (3,421) sits below Q1 (4,213), so there is no staircase. Reading the points without the whiskers produces this mistake.</p></div><div class="detail-card" style="border-left-color: var(--success-color);"><p style="font-size: 12pt;">&#9744; <strong>B)</strong> Q4 differs from every other quartile: its interval overlaps none of theirs</p></div><div class="detail-card" style="border-left-color: var(--success-color);"><p style="font-size: 12pt;">&#9744; <strong>C)</strong> Q2's estimate is below Q1's, but the data cannot tell them apart</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;">&#9744; <strong>D)</strong> The overall USD 8,633 describes a typical household in every quartile</p><p class="opt-note">8,633 lies above Q1, Q2 and Q3 and far below Q4: an average that hides who gains.</p></div><div class="detail-card" style="border-left-color: var(--success-color);"><p style="font-size: 12pt;">&#9744; <strong>E)</strong> Q4's estimate is about 4.5 times Q1's</p></div></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>A CATE is the average effect within a group. Two groups differ clearly when their 95% intervals do not overlap. Overlap alone does not rule a difference out, so test the gap: Q1 against Q2 gives z = 792 &divide; 1,657 = 0.48, a tie; Q3 against Q4 gives z = 12,093 &divide; 4,430 = 2.73.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>Q4's lower bound 11,178 exceeds Q3's upper 10,582, Q1's 6,342 and Q2's 5,873. Q1 and Q2 overlap from 2,084 to 5,873. Ratio: 19,084 &divide; 4,213 = 4.53. The overall 8,633 is above three quartiles and below the fourth.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">B, C, E</strong> &nbsp; B, C and E: only Q4 stands apart, Q1 and Q2 are a tie, and Q4's effect is about 4.5 times Q1's.</p></div></section>
+<section id="t25-1"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">25</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Double ML and AI literacy &middot; Practice #3 &middot; Matching</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> Match each check of an AI-generated claim to the step of the deck's 4-step verification framework it carries out. One option on the right is not a step of the framework.</p></div><div class="detail-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 11.5pt; margin: 3px 0;"><strong>1.</strong> You ask for the BLS release behind the AI's unemployment figure</p><p style="font-size: 11.5pt; margin: 3px 0;"><strong>2.</strong> You notice a claimed 15% unemployment rate is far outside anything recent</p><p style="font-size: 11.5pt; margin: 3px 0;"><strong>3.</strong> You ask the same question in new words, without hinting at the answer you expect</p><p style="font-size: 11.5pt; margin: 3px 0;"><strong>4.</strong> You rerun the regression the AI describes on the data yourself</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 11.5pt; margin: 3px 0;"><strong>A)</strong> Source verification</p><p style="font-size: 11.5pt; margin: 3px 0;"><strong>B)</strong> Consistency check</p><p style="font-size: 11.5pt; margin: 3px 0;"><strong>C)</strong> Adversarial testing</p><p style="font-size: 11.5pt; margin: 3px 0;"><strong>D)</strong> Reproduction</p><p style="font-size: 11.5pt; margin: 3px 0;"><strong>E)</strong> Asking the AI to confirm its own claim</p></div></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>The four steps: source (is there a verifiable citation?), consistency (does it pass a sanity test?), adversarial (ask differently, without hinting, as with Clever Hans), reproduction (rerun it yourself).</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>BLS release &rarr; source. 15% against what you know of recent rates &rarr; consistency. Reworded question with no hint &rarr; adversarial. Rerunning the regression &rarr; reproduction. Asking the model to check itself is no step: it only produces another likely token sequence.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">1&rarr;A; 2&rarr;B; 3&rarr;C; 4&rarr;D</strong> &nbsp; BLS release &rarr; source, 15% sanity test &rarr; consistency, reworded question &rarr; adversarial, rerun &rarr; reproduction; asking the AI to confirm itself is not a step.</p></div></section>
+<section id="t25-2"><div class="chapter-header" style="margin-bottom: 12px; padding-bottom: 8px;"><div class="chapter-num" style="font-size: 16pt; padding: 4px 10px;">25</div><div class="chapter-title-pill" style="font-size: 14pt; padding: 6px 0;">Double ML and AI literacy &middot; Practice #4 &middot; Numerical answer</div></div><div class="detail-card" style="font-size: 12pt; padding: 10px 14px; margin-bottom: 14px; border-left-color: var(--primary-color);"><p style="font-size: 12pt;"><strong>Q.</strong> In the METR study shown in the deck, experienced developers using AI tools were measured 19% slower, while they believed the tools had made them 20% faster. How many percentage points separate perceived from measured productivity?</p></div><div class="detail-card" style="border-left-color: var(--accent-color);"><p style="font-size: 12pt;">Your answer: <span style="display:inline-block;min-width:160px;border-bottom:1.5px solid var(--muted-color);">&nbsp;</span></p></div><div class="step-row"><div class="tip-box fragment fade-up mc-step"><span class="label">Step 1 &middot; Method</span><p>The gap between two percentage changes is their difference in percentage points, with a slowdown counted as a negative change.</p></div><div class="tip-box fragment fade-up mc-step"><span class="label">Step 2 &middot; Work</span><p>Perceived +20%, measured &minus;19%: 20 &minus; (&minus;19) = 39 percentage points, the deck's &ldquo;about 40&rdquo;. For contrast, a simple-task lab study measured a 55.8% speedup: AI helps on simple tasks and may slow you down on complex ones.</p></div></div><div class="tip-box fragment fade-up mc-step mc-answer"><span class="label">Answer</span><p><strong style="font-size:13pt;">39.0 (exact)</strong> &nbsp; 39 percentage points: the developers felt 20% faster but were measured 19% slower.</p></div></section>
+<section id="mistakes"><h2><i class="fa-solid fa-triangle-exclamation" style="color: var(--danger-color);"></i> 24 Mistakes to Avoid (Blocks 1&ndash;3)</h2><div class="mistakes-list"><div class="mistake-item"><span class="num-badge">1</span><p>Saying heteroscedasticity biases the coefficients: it changes the standard errors, \(t\)-statistics and intervals, and leaves \(\hat\beta\) where it was.</p></div><div class="mistake-item"><span class="num-badge">2</span><p>Deleting influential rows, or rows whose removal tightens the interval, without saying what they are, instead of reporting the result with and without them.</p></div><div class="mistake-item"><span class="num-badge">3</span><p>Reading a small training&ndash;validation gap as overfitting and simplifying the model, when the error comes from bias or the noise floor.</p></div><div class="mistake-item"><span class="num-badge">4</span><p>Believing cross-validation prevents overfitting: it detects it among the models you tried, and a score you selected on is optimistic.</p></div><div class="mistake-item"><span class="num-badge">5</span><p>Reading a LASSO selection as the variables that matter, or its shrunk coefficients as effect sizes.</p></div><div class="mistake-item"><span class="num-badge">6</span><p>Thinking a variable in large units is penalised more: its coefficient is small, so an unscaled LASSO keeps it and drops variables in small units.</p></div><div class="mistake-item"><span class="num-badge">7</span><p>Reading a logit odds ratio as a change in probability, for example calling an odds ratio of 1.63 &lsquo;63% more likely&rsquo;.</p></div><div class="mistake-item"><span class="num-badge">8</span><p>Balancing the classes to fix a rare outcome: it inflates every probability and only moves the threshold by a 50/50 trick instead of the costs.</p></div><div class="mistake-item"><span class="num-badge">9</span><p>Reading AUC 0.81 as 81% accuracy, when it is the share of correctly ranked positive-negative pairs.</p></div><div class="mistake-item"><span class="num-badge">10</span><p>Treating the 0.5 cutoff, or \(F_1\), as neutral, when each assumes the two errors cost the same.</p></div><div class="mistake-item"><span class="num-badge">11</span><p>Taking a training R&sup2; of 1.00 as evidence of a good tree, when it shows the tree memorised its rows.</p></div><div class="mistake-item"><span class="num-badge">12</span><p>Believing more trees make a forest overfit, when extra trees only shrink the \((1-\rho)\sigma^2/B\) term.</p></div></div></section><section id="mistakes-2"><h2><i class="fa-solid fa-triangle-exclamation" style="color: var(--danger-color);"></i> 24 Mistakes to Avoid (Blocks 4&ndash;6)</h2><div class="mistakes-list"><div class="mistake-item"><span class="num-badge">13</span><p>Calling a December strong because sales beat trend, when the seasonal bump is the expected part and only the residual is news.</p></div><div class="mistake-item"><span class="num-badge">14</span><p>Reading a failure to reject in one test as proof, instead of running ADF and KPSS together and reading the pair.</p></div><div class="mistake-item"><span class="num-badge">15</span><p>Mixing up the plots: an ACF that cuts off points to MA, a PACF that cuts off points to AR.</p></div><div class="mistake-item"><span class="num-badge">16</span><p>Reading a single-origin MASE above 1 as losing to naive, when it divides a multi-month error by a one-month error.</p></div><div class="mistake-item"><span class="num-badge">17</span><p>Calling a silhouette of 0.4 proof of real groups, when dots with no structure scored 0.4 to 0.5 at K = 4 and only a shuffled benchmark can tell.</p></div><div class="mistake-item"><span class="num-badge">18</span><p>Treating one K-Means run as the best clustering, when it stops at a local minimum: Lab 22's best of ten starts reached a lower WCSS (1,148.3 against 1,152.5).</p></div><div class="mistake-item"><span class="num-badge">19</span><p>Comparing raw word counts across meetings of different length, when 87 uses in 5,516 tokens (1.58%) is a smaller share than 86 in 4,298 (2.00%).</p></div><div class="mistake-item"><span class="num-badge">20</span><p>Reading 73.8% as a share of the Harvard list's entries, when it measures the negative-word counts in 10-K filings that come from words not negative in finance.</p></div><div class="mistake-item"><span class="num-badge">21</span><p>Controlling for every column, when nifa, tw and p401 take the 401(k) estimate from USD 8,633 to &minus;835 while the standard error shrinks from 1,304 to 483.</p></div><div class="mistake-item"><span class="num-badge">22</span><p>Reading the quartile effects as a staircase, when Q2 sits below Q1 with overlapping intervals and only Q4 differs clearly.</p></div><div class="mistake-item"><span class="num-badge">23</span><p>Assuming RAG removes hallucination, when the deck's best retrieval setup still got only 50% of FinanceBench questions right.</p></div><div class="mistake-item"><span class="num-badge">24</span><p>Asking the AI to confirm its own claim, when the first step is to ask for the source, such as the BLS release.</p></div></div></section><section id="final" data-state="is-section-divider"><div class="title-cover"><h1>Good luck</h1><p class="subtitle">Work the practice set on paper first, then check each answer here one click at a time.</p><p class="meta">The printable practice set, with worked solutions, is linked on the Canvas Quiz 2 Prep page.</p></div></section>
+
+   </div>
+  </div>
+
+  <script>
+   window.MathJax = {
+    tex: {
+     inlineMath: [['\\(', '\\)']],
+     displayMath: [['\\[', '\\]']],
+     processEscapes: true
+    },
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+   };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script>
+   Reveal.initialize({
+    keyboard: { 33: function(){ Reveal.prev(); }, 34: function(){ Reveal.next(); } },
+    hash: true,
+    slideNumber: 'c/t',
+    showSlideNumber: 'all',
+    progress: true,
+    width: 1280,
+    height: 720,
+    margin: 0,
+    minScale: 0.2,
+    maxScale: 2.0,
+    controls: true,
+  controlsLayout: 'edges',
+    center: false,
+    transition: 'none',         // disable cross-fade animations (cheaper with heavy slides)
+    backgroundTransition: 'none',
+    viewDistance: 1,            // only render 1 slide ahead/behind (key perf win for 62-slide deck)
+    mobileViewDistance: 1,
+    pdfSeparateFragments: false,
+    pdfMaxPagesPerSlide: 1
+   });
+  </script>
+<script>
+(function(){
+  document.addEventListener('keydown', function(e){
+    if(typeof Reveal==='undefined') return;
+    if(!e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag=((e.target&&e.target.tagName)||'').toLowerCase();
+    if(tag==='input'||tag==='textarea'||tag==='select') return;
+    if(e.code==='KeyH' || e.keyCode===72){ Reveal.prev();  e.preventDefault(); }
+    else if(e.code==='KeyL' || e.keyCode===76){ Reveal.next(); e.preventDefault(); }
+  }, true);
+})();
+</script>
+
+<script>
+(function () {
+  // 29 Sep 2026, Ryan: reveal's "?" panel only knew reveal's own keys. Every
+  // key the decks add (pen, timers, poll, speaker-view relays) is registered
+  // here so the panel is the one place to look. Rows depend on the window: the
+  // projector and speaker view get the instructor keys; a student's copy gets
+  // only what works for a student. Rows for features a deck lacks are skipped.
+  var q = location.search;
+  var receiver = /[?&]receiver(&|$)/.test(q), current = receiver && /postMessageEvents=true/.test(q);
+  var projector = /[?&]presenter(&|=|$)/.test(q) && !receiver;
+  if (receiver && !current) return;                         // the Upcoming pane is view-only
+  var inst = projector || current || /[?&]instructor(&|=|$)/.test(q);
+  // twice as many rows as reveal's own list: wider and tighter so it fits one screen
+  var css = document.createElement('style');
+  var H = '.reveal .overlay.overlay-help .viewport .viewport-inner';
+  css.textContent = H + '{width:min(1000px,94vw)!important;max-width:none!important;}' +
+    H + ' table{width:100%!important;}' +
+    H + ' table th,' + H + ' table td{padding:4px 12px!important;font-size:13px!important;line-height:1.3!important;}' +
+    H + ' table td:last-child{text-align:left!important;}' +
+    H + ' table th:first-child,' + H + ' table td:first-child{width:24%!important;}' +
+    H + ' .title{margin:0!important;}' + H + ' br{display:none;}' +
+    '.reveal .overlay.overlay-help .viewport{padding-top:0!important;}' + H + '{padding-top:18px!important;}';
+  document.head.appendChild(css);
+  function go() {
+    if (!Reveal.registerKeyboardShortcut) return;
+    var K = function (k, d) { Reveal.registerKeyboardShortcut(k, d); };
+    var hasTimer = !!document.getElementById('cd-wrap');
+    var hasPoll = !!document.querySelector('.poll-grid, [data-poll-voting]');
+    if (inst) {
+      K('F', 'Fullscreen &mdash; pressed in speaker view, it full-screens the <b>projector</b>');
+      K('ESC, O', 'Slide overview &mdash; from speaker view, on <b>both</b> screens (Enter or a click picks a slide)');
+      K('M', 'Move keyboard focus between the projector and speaker view (Cmd-` brings a window forward)');
+      if (hasTimer) K('1 &ndash; 9', 'Countdown timer for that many minutes (same number again hides it); starts on both screens');
+      if (hasPoll) K('T', 'Poll slide: open / close voting. In speaker view, clicking an option votes on the projector');
+    }
+    K('D', 'Pen on / off (Esc also leaves it)');
+    K('Pen: F L A R S Y', 'Free draw &middot; line &middot; arrow &middot; box &middot; shade &middot; triangle');
+    K('Pen: G N H E', 'Axis guides &middot; curve label &middot; shifted copy &middot; eraser');
+    K('Pen: [ ] Z X C P', 'Thinner &middot; thicker &middot; undo &middot; redo &middot; clear slide &middot; save as PNG');
+    K('?', 'This list');
+    // S is registered by reveal's notes plugin as a key BINDING ("Speaker notes
+    // view"), which the panel lists after these rows; a second S row would be a
+    // duplicate. Its description is not reachable through the API, so the row is
+    // amended when the panel is drawn.
+    if (inst) {
+      var wrap = document.querySelector('.reveal');
+      if (wrap && window.MutationObserver) new MutationObserver(function () {
+        var o = wrap.querySelector('.overlay-help');
+        if (!o || o.__tiS) return; o.__tiS = 1;
+        [].forEach.call(o.querySelectorAll('td'), function (td) {
+          if (td.textContent === 'Speaker notes view' && td.parentNode) td.parentNode.remove();   // v3: Ryan does not want the S row
+        });
+      }).observe(wrap, { childList: true });
+    }
+  }
+  if (window.Reveal && Reveal.isReady && Reveal.isReady()) go();
+  else if (window.Reveal && Reveal.on) Reveal.on('ready', go);
+})();
+</script>
+<script>
+(function () {
+  // public controls, cut from the presenter gate (v32) by strip_notes.py:
+  // what a student's copy of the deck always had (pen, full screen, home link). No speaker view in this build.
+  var current = false;
+  // ---- annotation: temporary marks on the slide -------------------------
+  // A whiteboard, not a document. Strokes live in memory only, keyed by
+  // slide, and are gone when the deck is closed -- asked for explicitly, so
+  // there is no storage anywhere in here.
+  //
+  // Points are kept in SLIDE units, the same 1280x720 space the laser dot
+  // uses. Canvas pixels would be wrong the moment the window is resized or
+  // the deck is thrown at a projector with a different aspect: the marks
+  // have to sit on the WORDS they were drawn on.
+  //
+  // The shape set is chosen for an economics board, not for drawing in
+  // general: a straight LINE for a budget line or a tangent, an ARROW for
+  // "demand shifts right", a RECT and a translucent SHADE for tax revenue and
+  // surplus boxes, a right TRIANGLE for deadweight loss, and GUIDES -- the
+  // dashed pair dropped from a point to the two axes, which is the single
+  // most-drawn mark in a micro lecture.
+  var Ink = (function () {
+    var PENS = [
+      { n: 'Red',    c: '#e11d48' },
+      { n: 'Blue',   c: '#2563eb' },
+      { n: 'Green',  c: '#059669' },
+      { n: 'Orange', c: '#ea580c' },
+      { n: 'Black',  c: '#111827' },
+      { n: 'Highlighter', c: 'rgba(250,204,21,.45)', hi: true }
+    ];
+    var SIZES = [2, 4, 8];            // thin / medium / thick, in slide units
+    var TOOLS = [
+      { k: 'free',  i: 'fa-pencil',           t: 'Freehand (f)' },
+      { k: 'line',  i: 'fa-slash',            t: 'Straight line (l)' },
+      { k: 'arrow', i: 'fa-arrow-right-long', t: 'Arrow — a shift (a)' },
+      { k: 'rect',  i: 'fa-square',           t: 'Rectangle (r)' },
+      { k: 'shade', i: 'fa-fill-drip',        t: 'Shaded area — revenue, surplus (s)' },
+      { k: 'tri',   i: 'fa-play',             t: 'Right triangle — deadweight loss (y)' },
+      { k: 'guide', i: 'fa-crosshairs',       t: 'Dashed guides to the axes (g)' },
+      { k: 'label', i: 'fa-font',             t: 'Curve label \u2014 D, S, MC, D\u2032 (n)' },
+      { k: 'ghost', i: 'fa-clone',            t: 'Shifted ghost of a curve \u2014 drag it across (h)' }
+    ];
+    var cv, ctx, active = false, erasing = false, pi = 0, si = 1, tool = 'free';
+    var ops = {}, undone = {}, cur = null, rcur = null, relay = null, bar = null, btn = null;
+
+    function skey() { var i = Reveal.getIndices(); return i.h + '.' + (i.v || 0); }
+    function box() { var s = document.querySelector('.reveal .slides'); return s ? s.getBoundingClientRect() : null; }
+    function width() { return PENS[pi].hi ? 24 : SIZES[si]; }
+
+    function ensure() {
+      if (cv) return;
+      cv = document.createElement('canvas');
+      cv.id = 'ti-ink';
+      cv.style.cssText = 'position:fixed;z-index:9990;pointer-events:none;touch-action:none';
+      document.body.appendChild(cv);
+      cv.addEventListener('pointerdown', down);
+      cv.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+      fit();
+    }
+    function fit() {
+      var r = box(); if (!r || !cv) return;
+      var dpr = window.devicePixelRatio || 1;
+      cv.style.left = r.left + 'px'; cv.style.top = r.top + 'px';
+      cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
+      cv.width = Math.max(1, Math.round(r.width * dpr));
+      cv.height = Math.max(1, Math.round(r.height * dpr));
+      ctx = cv.getContext('2d');
+      render();
+    }
+    // Live strokes are DERIVED by replaying this slide's op log, so undo and
+    // redo are a cursor into that log and never have to reverse a partially
+    // erased stroke by hand.
+    function live() {
+      var list = [], o = ops[skey()] || [];
+      o.forEach(function (op) {
+        if (op.t === 'add') list.push(op.s);
+        else if (op.t === 'del' && op.ids) list = list.filter(function (s) { return op.ids.indexOf(s.id) < 0; });
+        else if (op.t === 'del') op.ss.forEach(function (s) {
+          var i = list.indexOf(s); if (i >= 0) list.splice(i, 1);
+        });
+      });
+      return list;
+    }
+    // One description of every shape, used for BOTH drawing and erasing, so
+    // the two can never disagree about where a mark is.
+    function paths(s) {
+      var p = s.pts, a = p[0], b = p[p.length - 1];
+      if (s.k === 'free' || !s.k) return [p];
+      if (s.k === 'line' || s.k === 'arrow') return [[a, b]];
+      if (s.k === 'rect' || s.k === 'shade')
+        return [[a, { x: b.x, y: a.y }, b, { x: a.x, y: b.y }, a]];
+      if (s.k === 'tri') return [[a, b, { x: b.x, y: a.y }, a]];
+      if (s.k === 'guide') return [[a, { x: b.x, y: a.y }], [a, { x: a.x, y: b.y }]];
+      if (s.k === 'text') return [];
+      return [p];
+    }
+    function render() {
+      if (!cv || !ctx) return;
+      var r = box(); if (!r) return;
+      var dpr = window.devicePixelRatio || 1, k = Reveal.getScale() * dpr;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.setTransform(k, 0, 0, k, 0, 0);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      var all = live(); if (rcur) all = all.concat([rcur]); if (cur) all = all.concat([cur]);
+      all.forEach(function (s) {
+        if (!s.pts.length) return;
+        ctx.save();
+        if (s.k === 'text') {
+          ctx.globalAlpha = s.ghost ? 0.6 : 1;
+          ctx.fillStyle = s.c;
+          // italic serif, because that is how a curve is labelled on a board
+          ctx.font = 'italic 700 ' + (s.size || 22) + 'px Georgia,"Times New Roman",serif';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(s.txt || '', s.pts[0].x, s.pts[0].y);
+          ctx.restore(); return;
+        }
+        ctx.strokeStyle = s.c; ctx.lineWidth = s.w;
+        if (s.ghost) { ctx.globalAlpha = 0.6; ctx.setLineDash([9, 7]); }
+        else ctx.setLineDash(s.k === 'guide' ? [7, 6] : []);
+        if (s.k === 'shade') {
+          ctx.save(); ctx.globalAlpha = 0.22; ctx.fillStyle = s.c;
+          var q = s.pts[0], z = s.pts[s.pts.length - 1];
+          ctx.fillRect(Math.min(q.x, z.x), Math.min(q.y, z.y), Math.abs(z.x - q.x), Math.abs(z.y - q.y));
+          ctx.restore();
+        }
+        paths(s).forEach(function (seg) {
+          if (seg.length < 1) return;
+          ctx.beginPath(); ctx.moveTo(seg[0].x, seg[0].y);
+          for (var i = 1; i < seg.length; i++) ctx.lineTo(seg[i].x, seg[i].y);
+          if (seg.length === 1) ctx.lineTo(seg[0].x + 0.01, seg[0].y + 0.01);
+          ctx.stroke();
+        });
+        if (s.k === 'arrow') {
+          var a = s.pts[0], b = s.pts[s.pts.length - 1];
+          var ang = Math.atan2(b.y - a.y, b.x - a.x), L = 9 + s.w * 2.2;
+          ctx.beginPath();
+          ctx.moveTo(b.x, b.y);
+          ctx.lineTo(b.x - L * Math.cos(ang - 0.42), b.y - L * Math.sin(ang - 0.42));
+          ctx.moveTo(b.x, b.y);
+          ctx.lineTo(b.x - L * Math.cos(ang + 0.42), b.y - L * Math.sin(ang + 0.42));
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+        ctx.restore();
+      });
+    }
+    function at(ev) {
+      var r = box(), k = Reveal.getScale() || 1;
+      return { x: (ev.clientX - r.left) / k, y: (ev.clientY - r.top) / k };
+    }
+    function push(op) {
+      if (op.t === 'add' && op.s && !op.s.id) op.s.id = Math.random().toString(36).slice(2, 10);
+      var k = skey(); (ops[k] = ops[k] || []).push(op); undone[k] = [];
+    }
+    // v25: the WHOLE log of one slide, so the other window can replace its own -- the two
+    // can then never disagree about which stroke an undo or an erase meant
+    function snap() {
+      var k = skey();
+      send({ k: 'snap', key: k, ops: JSON.parse(JSON.stringify(ops[k] || [])), undone: JSON.parse(JSON.stringify(undone[k] || [])) });
+    }
+    function snapAll() {
+      Object.keys(ops).forEach(function (k) {
+        if ((ops[k] || []).length || (undone[k] || []).length)
+          send({ k: 'snap', key: k, ops: JSON.parse(JSON.stringify(ops[k] || [])), undone: JSON.parse(JSON.stringify(undone[k] || [])) });
+      });
+    }
+    function send(m) { if (relay) relay(m); }
+    function sendMode() { send({ k: 'mode', on: active, pen: pi, size: si, tool: tool, erasing: erasing }); }
+
+    // erase whole strokes, not pixels: one op to undo, and it never leaves
+    // half a rubbed-out line behind
+    function eraseAt(p) {
+      var hit = [], R = 14;
+      live().forEach(function (s) {
+        if (s.k === 'text') {
+          var half = (s.size || 22) * 0.6, wide = (s.txt || '').length * (s.size || 22) * 0.34;
+          if (p.x > s.pts[0].x - 8 && p.x < s.pts[0].x + wide + 8 &&
+              p.y > s.pts[0].y - half && p.y < s.pts[0].y + half) hit.push(s);
+          return;
+        }
+        var segs = paths(s), i, j, pts;
+        for (i = 0; i < segs.length; i++) {
+          pts = segs[i];
+          for (j = 0; j < pts.length; j++) {
+            var dx = pts[j].x - p.x, dy = pts[j].y - p.y;
+            if (dx * dx + dy * dy < (R + s.w) * (R + s.w)) { hit.push(s); return; }
+          }
+          // a long straight edge has few vertices: walk it
+          for (j = 1; j < pts.length; j++) {
+            var A = pts[j - 1], B = pts[j], L = Math.hypot(B.x - A.x, B.y - A.y);
+            if (L < 1) continue;
+            var t = ((p.x - A.x) * (B.x - A.x) + (p.y - A.y) * (B.y - A.y)) / (L * L);
+            if (t < 0 || t > 1) continue;
+            var cx = A.x + t * (B.x - A.x), cy = A.y + t * (B.y - A.y);
+            if (Math.hypot(p.x - cx, p.y - cy) < R + s.w) { hit.push(s); return; }
+          }
+        }
+      });
+      if (hit.length) { push({ t: 'del', ids: hit.map(function (s) { return s.id; }) }); render(); paintBar(); return true; }
+    }
+    // nearest live stroke to a point, by the same segment walk the eraser uses
+    function nearest(p) {
+      var best = null, bd = 1e9;
+      live().forEach(function (s) {
+        paths(s).forEach(function (pts) {
+          for (var j = 1; j < pts.length; j++) {
+            var A = pts[j - 1], B = pts[j], L = Math.hypot(B.x - A.x, B.y - A.y);
+            var cx, cy, tt;
+            if (L < 1) { cx = A.x; cy = A.y; }
+            else {
+              tt = Math.max(0, Math.min(1, ((p.x - A.x) * (B.x - A.x) + (p.y - A.y) * (B.y - A.y)) / (L * L)));
+              cx = A.x + tt * (B.x - A.x); cy = A.y + tt * (B.y - A.y);
+            }
+            var d = Math.hypot(p.x - cx, p.y - cy);
+            if (d < bd) { bd = d; best = s; }
+          }
+        });
+      });
+      return bd < 40 ? best : null;
+    }
+    // A label is typed, not drawn, so it gets a real input at the click point
+    // rather than a prompt() -- a modal dialog in front of a projected slide is
+    // worse than the thing it is trying to collect.
+    function labelAt(p, ev) {
+      var r = box(), k = Reveal.getScale() || 1, size = 16 + si * 6;
+      var inp = document.createElement('input');
+      inp.type = 'text'; inp.placeholder = 'D\u2032';
+      inp.style.cssText = 'position:fixed;z-index:10004;left:' + (r.left + p.x * k - 6) + 'px;top:' +
+        (r.top + p.y * k - size * k * 0.75) + 'px;width:130px;font:italic 700 ' + Math.round(size * k) +
+        'px Georgia,serif;color:' + PENS[pi].c + ';background:rgba(255,255,255,.92);border:2px solid ' +
+        PENS[pi].c + ';border-radius:6px;padding:1px 5px;outline:none';
+      document.body.appendChild(inp);
+      // v27: the box grows with the text. At 130px fixed, a large italic label scrolled its
+      // start out of sight after four characters and Ryan could not see what he typed.
+      var meas = document.createElement('canvas').getContext('2d');
+      meas.font = 'italic 700 ' + Math.round(size * k) + 'px Georgia,serif';
+      var grow = function () {
+        var w = meas.measureText(inp.value || inp.placeholder).width;
+        inp.style.width = Math.max(60, Math.ceil(w + size * k * 0.9 + 14)) + 'px';
+      };
+      inp.addEventListener('input', grow); grow();
+      inp.focus();
+      var done = function (commit) {
+        var txt = inp.value.trim();
+        inp.remove();
+        if (!commit || !txt) return;
+        var s = { k: 'text', c: PENS[pi].c, w: SIZES[si], size: size, txt: txt, pts: [p] };
+        push({ t: 'add', s: s }); snap();
+        render(); paintBar();
+      };
+      inp.addEventListener('keydown', function (e) {
+        e.stopPropagation();                       // Reveal and Ink both listen on document
+        if (e.key === 'Enter') { e.preventDefault(); done(true); }
+        if (e.key === 'Escape') { e.preventDefault(); done(false); }
+      });
+      inp.addEventListener('blur', function () { done(true); });
+    }
+
+    function down(ev) {
+      if (!active) return;
+      ev.preventDefault(); ev.stopPropagation();
+      var p = at(ev);
+      if (erasing) { if (eraseAt(p)) snap(); return; }
+      if (tool === 'label') { labelAt(p, ev); return; }
+      if (tool === 'ghost') {
+        // copy the curve you pressed on, then drag the copy to where it shifted
+        var src = nearest(p);
+        if (!src) return;
+        var base = src.pts.map(function (q) { return { x: q.x, y: q.y }; });
+        cur = { k: src.k, c: src.c, w: src.w, size: src.size, txt: src.txt,
+                ghost: true, base: base, from: p, pts: base };
+        render(); return;
+      }
+      cur = { c: PENS[pi].c, w: width(), k: tool, pts: [p, p] };
+      send({ k: 'down', x: p.x, y: p.y, c: cur.c, w: cur.w, tool: tool });
+      render();
+    }
+    function move(ev) {
+      if (!active) return;
+      var p = at(ev);
+      if (erasing) {
+        if (ev.buttons && eraseAt(p)) snap();
+        return;
+      }
+      if (!cur) return;
+      ev.preventDefault();
+      if (cur.ghost) {
+        var dx = p.x - cur.from.x, dy = p.y - cur.from.y;
+        cur.pts = cur.base.map(function (q) { return { x: q.x + dx, y: q.y + dy }; });
+        render(); return;                          // relayed whole, on release
+      }
+      if (cur.k === 'free') cur.pts.push(p); else cur.pts[1] = p;
+      send({ k: 'move', x: p.x, y: p.y }); render();
+    }
+    function up() {
+      if (!cur) return;
+      // a shape needs two distinct corners; a tap is not a rectangle
+      var a = cur.pts[0], b = cur.pts[cur.pts.length - 1];
+      var ok = cur.ghost ? Math.hypot(b.x - a.x, b.y - a.y) >= 0
+             : cur.k === 'free' ? cur.pts.length > 1
+             : Math.hypot(b.x - a.x, b.y - a.y) > 4;
+      if (cur.ghost) {
+        var moved = cur.pts.length && cur.base.length &&
+                    Math.hypot(cur.pts[0].x - cur.base[0].x, cur.pts[0].y - cur.base[0].y) > 4;
+        if (moved) {
+          var g = { k: cur.k, c: cur.c, w: cur.w, size: cur.size, txt: cur.txt, ghost: true, pts: cur.pts };
+          push({ t: 'add', s: g }); snap();
+        }
+        cur = null; render(); paintBar(); return;
+      }
+      if (ok) { push({ t: 'add', s: cur }); cur = null; snap(); }
+      else { cur = null; send({ k: 'cancel' }); }
+      render(); paintBar();
+    }
+    // the projected window rebuilds the same stroke from the relayed points
+    function apply(m) {
+      if (!m) return;
+      ensure();
+      // v25: the other window's stroke in progress lives in rcur, never in cur, so a stroke
+      // drawn on each screen at once cannot merge into one
+      if (m.k === 'down') { rcur = { c: m.c, w: m.w, k: m.tool || 'free', pts: [{ x: m.x, y: m.y }, { x: m.x, y: m.y }] }; render(); return; }
+      if (m.k === 'move') { if (rcur) { if (rcur.k === 'free') rcur.pts.push({ x: m.x, y: m.y }); else rcur.pts[1] = { x: m.x, y: m.y }; render(); } return; }
+      if (m.k === 'cancel') { rcur = null; render(); return; }
+      if (m.k === 'snap') {
+        ops[m.key] = m.ops || []; undone[m.key] = m.undone || []; rcur = null;
+        render(); paintBar(); return;
+      }
+      if (m.k === 'req')  { snapAll(); sendMode(); return; }
+      // a window still on v24 or older sends these; keep them working during a mixed reload
+      if (m.k === 'up')   { if (rcur) push({ t: 'add', s: rcur }); rcur = null; render(); return; }
+      if (m.k === 'full') { if (m.s) { push({ t: 'add', s: m.s }); render(); } return; }
+      if (m.k === 'erase'){ eraseAt({ x: m.x, y: m.y }); return; }
+      if (m.k === 'undo') { undo(true); return; }
+      if (m.k === 'redo') { redo(true); return; }
+      if (m.k === 'clear'){ clear(true); return; }
+      if (m.k === 'mode') {
+        // v28: take the other window's pen setting (a v27 window sends none, so keep ours)
+        if (PENS[m.pen]) pi = m.pen;
+        if (SIZES[m.size] != null) si = m.size;
+        if (TOOLS.some(function (t) { return t.k === m.tool; })) tool = m.tool;
+        if (typeof m.erasing === 'boolean') erasing = m.erasing;
+        setActive(m.on, true); return;
+      }
+    }
+    function undo(q) {
+      var k = skey(), o = ops[k] || [];
+      if (!o.length) return;
+      (undone[k] = undone[k] || []).push(o.pop());
+      render(); paintBar(); if (!q) snap();
+    }
+    function redo(q) {
+      var k = skey(), u = undone[k] || [];
+      if (!u.length) return;
+      (ops[k] = ops[k] || []).push(u.pop());
+      render(); paintBar(); if (!q) snap();
+    }
+    function clear(q) {
+      var k = skey();
+      if (!(ops[k] || []).length) return;
+      undone[k] = (undone[k] || []).concat(ops[k]); ops[k] = [];
+      render(); paintBar(); if (!q) snap();
+    }
+    function setActive(v, q) {
+      active = !!v; ensure();
+      cv.style.pointerEvents = active ? 'auto' : 'none';
+      cv.style.cursor = active ? (erasing ? 'cell' : 'crosshair') : '';
+      if (bar) bar.style.display = active ? 'flex' : 'none';
+      if (btn) btn.style.opacity = active ? '1' : (current ? '.55' : '.18');
+      // v28: the pen setting travels with it, so both toolbars always show the same pick
+      paintBar(); if (!q) sendMode();
+    }
+
+    /* ---------- save a picture of the board ---------- */
+    // The slide is DOM, not a canvas, so the page cannot screenshot itself
+    // without help. html2canvas is fetched only when this is first pressed --
+    // no cost to a lecture that never uses it -- and if the CDN is unreachable
+    // the ink alone is still saved rather than nothing.
+    function stamp() {
+      var m = location.pathname.match(/\/([^\/]+)\/[^\/]*$/);
+      var n = document.querySelector('.reveal .slide-number');
+      return (m ? m[1] : 'slide') + '-' + (n ? n.textContent.replace(/\s+/g, '') : skey());
+    }
+    function download(blob) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = stamp() + '.png';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }
+    function inkOnly() {
+      var out = document.createElement('canvas');
+      out.width = cv.width; out.height = cv.height;
+      var c = out.getContext('2d');
+      c.fillStyle = '#fff'; c.fillRect(0, 0, out.width, out.height);
+      c.drawImage(cv, 0, 0);
+      out.toBlob(download);
+    }
+    function savePng() {
+      var reveal = document.querySelector('.reveal');
+      var go = function () {
+        window.html2canvas(reveal, { backgroundColor: '#ffffff', scale: 2, logging: false })
+          .then(function (base) {
+            var out = document.createElement('canvas');
+            out.width = base.width; out.height = base.height;
+            var c = out.getContext('2d');
+            c.drawImage(base, 0, 0);
+            var rr = reveal.getBoundingClientRect(), cr = cv.getBoundingClientRect();
+            var k = base.width / rr.width;
+            c.drawImage(cv, (cr.left - rr.left) * k, (cr.top - rr.top) * k, cr.width * k, cr.height * k);
+            out.toBlob(download);
+          })
+          .catch(inkOnly);
+      };
+      if (window.html2canvas) { go(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+      s.onload = go; s.onerror = inkOnly;
+      document.head.appendChild(s);
+    }
+
+    /* ---------- toolbar ---------- */
+    function paintBar() {
+      if (!bar) return;
+      [].forEach.call(bar.querySelectorAll('[data-pen]'), function (b) {
+        b.style.outline = (!erasing && +b.getAttribute('data-pen') === pi) ? '2px solid #111827' : '2px solid transparent';
+      });
+      [].forEach.call(bar.querySelectorAll('[data-size]'), function (b) {
+        var on = +b.getAttribute('data-size') === si;
+        b.style.background = on ? '#111827' : '#e5e7eb';
+        b.firstChild.style.background = on ? '#fff' : '#374151';
+      });
+      [].forEach.call(bar.querySelectorAll('[data-tool]'), function (b) {
+        var on = !erasing && b.getAttribute('data-tool') === tool;
+        b.style.background = on ? '#111827' : '#e5e7eb';
+        b.style.color = on ? '#fff' : '#374151';
+      });
+      var er = bar.querySelector('[data-a="erase"]');
+      if (er) { er.style.background = erasing ? '#111827' : '#e5e7eb'; er.style.color = erasing ? '#fff' : '#374151'; }
+      var k = skey();
+      var u = bar.querySelector('[data-a="undo"]'), rd = bar.querySelector('[data-a="redo"]'),
+          cl = bar.querySelector('[data-a="clear"]'), sv = bar.querySelector('[data-a="save"]');
+      if (u)  u.disabled  = !(ops[k] || []).length;
+      if (rd) rd.disabled = !(undone[k] || []).length;
+      if (cl) cl.disabled = !(ops[k] || []).length;
+      if (sv) sv.disabled = false;
+    }
+    function mount() {
+      if (bar) return;
+      btn = document.createElement('button');
+      btn.id = 'ti-pen'; btn.type = 'button'; btn.title = 'Draw on the slide (d)';
+      btn.innerHTML = '<i class="fa-solid fa-pen"></i>';
+      var rest = current ? '.55' : '.18';
+      btn.style.cssText = 'position:fixed;left:' + (current ? 14 : 94) + 'px;bottom:12px;' +
+        'z-index:10001;width:34px;height:34px;' +
+        'border-radius:50%;display:flex;align-items:center;justify-content:center;' +
+        'background:rgba(255,255,255,.9);color:#6b8ba4;border:1px solid #e5e7eb;cursor:pointer;' +
+        'font-size:14px;padding:0;opacity:' + rest + ';transition:opacity .2s';
+      btn.addEventListener('mouseenter', function () { btn.style.opacity = '1'; });
+      btn.addEventListener('mouseleave', function () { if (!active) btn.style.opacity = rest; });
+      btn.addEventListener('click', function (e) { e.preventDefault(); setActive(!active); });
+      document.body.appendChild(btn);
+
+      bar = document.createElement('div');
+      bar.id = 'ti-ink-bar';
+      bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:10003;' +
+        'display:none;gap:6px;align-items:center;padding:7px 10px;border-radius:11px;' +
+        'background:rgba(255,255,255,.97);box-shadow:0 2px 12px rgba(0,0,0,.22);' +
+        'font:600 12px system-ui,sans-serif;max-width:96vw;flex-wrap:wrap;justify-content:center';
+      var sep = '<span style="width:1px;height:20px;background:#e5e7eb"></span>';
+      var btnCss = 'border:0;border-radius:6px;padding:5px 8px;cursor:pointer;background:#e5e7eb;color:#374151;font:inherit';
+      var html = '';
+      PENS.forEach(function (p, i) {
+        html += '<button data-pen="' + i + '" type="button" title="' + p.n + '" style="width:22px;height:22px;' +
+                'border-radius:50%;border:0;cursor:pointer;padding:0;background:' + p.c + ';' +
+                'outline:2px solid transparent;outline-offset:2px"></button>';
+      });
+      html += sep;
+      SIZES.forEach(function (w, i) {
+        var d = 4 + i * 4;
+        html += '<button data-size="' + i + '" type="button" title="Tip ' + w + '" style="width:26px;height:22px;' +
+                'border:0;border-radius:6px;cursor:pointer;background:#e5e7eb;display:inline-flex;' +
+                'align-items:center;justify-content:center;padding:0">' +
+                '<span style="display:block;width:' + d + 'px;height:' + d + 'px;border-radius:50%;background:#374151"></span></button>';
+      });
+      html += sep;
+      TOOLS.forEach(function (t) {
+        html += '<button data-tool="' + t.k + '" type="button" title="' + t.t + '" style="' + btnCss + '">' +
+                '<i class="fa-solid ' + t.i + '"></i></button>';
+      });
+      html += sep +
+        '<button data-a="erase" type="button" title="Eraser (e)" style="' + btnCss + '">Erase</button>' +
+        '<button data-a="undo" type="button" title="Undo (z)" style="' + btnCss + '">Undo</button>' +
+        '<button data-a="redo" type="button" title="Redo (x)" style="' + btnCss + '">Redo</button>' +
+        '<button data-a="clear" type="button" title="Clear this slide (c)" style="' + btnCss + '">Clear</button>' +
+        '<button data-a="save" type="button" title="Save this slide as a PNG (p)" style="' + btnCss + '">' +
+        '<i class="fa-solid fa-camera"></i></button>' + sep +
+        '<button data-a="done" type="button" title="Stop drawing (d or Esc)" style="' + btnCss +
+        ';background:#111827;color:#fff">Done</button>';
+      bar.innerHTML = html;
+      bar.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+      bar.addEventListener('click', function (e) {
+        var t = e.target.closest('button'); if (!t) return;
+        e.preventDefault(); e.stopPropagation();
+        if (t.hasAttribute('data-pen'))  { pi = +t.getAttribute('data-pen'); erasing = false; setActive(true); return; }
+        if (t.hasAttribute('data-size')) { si = +t.getAttribute('data-size'); setActive(true); return; }
+        if (t.hasAttribute('data-tool')) { tool = t.getAttribute('data-tool'); erasing = false; setActive(true); return; }
+        var a = t.getAttribute('data-a');
+        if (a === 'erase') { erasing = !erasing; setActive(true); }
+        else if (a === 'undo') undo();
+        else if (a === 'redo') redo();
+        else if (a === 'clear') clear();
+        else if (a === 'save') savePng();
+        else if (a === 'done') setActive(false);
+      });
+      document.body.appendChild(bar);
+      ensure();
+      Reveal.on('resize', fit);
+      window.addEventListener('resize', fit);
+      Reveal.on('slidechanged', function () { cur = null; rcur = null; fit(); paintBar(); });
+      paintBar();
+    }
+
+    function keys(e) {
+      // v26: the system shortcuts too, while the pen is on -- Cmd/Ctrl-Z undo,
+      // Cmd/Ctrl-Shift-Z or Ctrl-Y redo. With the pen off they pass through untouched.
+      if (active && (e.metaKey || e.ctrlKey) && !e.altKey) {
+        var kk = (e.key || '').toLowerCase();
+        if (kk === 'z' || kk === 'y') {
+          e.preventDefault(); e.stopPropagation();
+          if (kk === 'y' || e.shiftKey) redo(); else undo();
+          return;
+        }
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var t = e.target, tag = t && t.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+      var k = e.key;
+      if (k === 'd' || k === 'D') { e.preventDefault(); e.stopPropagation(); setActive(!active); return; }
+      if (!active) return;                    // every other key is scoped to draw mode
+      var stop = function () { e.preventDefault(); e.stopPropagation(); };
+      if (k === 'Escape') { stop(); setActive(false); return; }
+      if (k === 'e' || k === 'E') { stop(); erasing = !erasing; setActive(true); return; }
+      if (k === 'z' || k === 'Z') { stop(); undo(); return; }
+      if (k === 'x' || k === 'X') { stop(); redo(); return; }
+      if (k === 'c' || k === 'C') { stop(); clear(); return; }
+      if (k === 'p' || k === 'P') { stop(); savePng(); return; }
+      if (k === '[') { stop(); si = Math.max(0, si - 1); setActive(true); return; }
+      if (k === ']') { stop(); si = Math.min(SIZES.length - 1, si + 1); setActive(true); return; }
+      // NOT "t": that is the poll open/close key, and it has to keep working
+      // while the pen is armed so a poll slide can be annotated and still
+      // opened for voting. Triangle takes "y" instead.
+      var map = { f: 'free', l: 'line', a: 'arrow', r: 'rect', s: 'shade', y: 'tri', g: 'guide',
+                  n: 'label', h: 'ghost' };
+      var want = map[k.toLowerCase && k.toLowerCase()];
+      if (want) { stop(); tool = want; erasing = false; setActive(true); }
+    }
+
+    return {
+      mount: mount, apply: apply, fit: fit, keys: keys, ask: function () { send({ k: 'req' }); },
+      on: function () { return active; },
+      relayTo: function (fn) { relay = fn; }
+    };
+  })();
+
+  // ---- full screen ----------------------------------------------------
+  // requestFullscreen needs TRANSIENT user activation IN THE WINDOW THAT GOES
+  // FULL SCREEN, so only a click (or "f") inside the projected window can do
+  // it. The speaker-view button and the click-anywhere target that used to work
+  // around that are GONE: they worked, but two windows and two clicks to reach
+  // full screen was never worth it. "m" then "f" does the same job from the
+  // keyboard -- see swapFocus below.
+  function goFull() {
+    var el = document.documentElement;
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    try {
+      var p = el.requestFullscreen();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function fsButton() {                 // projector window: the one-click path
+    if (document.getElementById('ti-fs')) return;
+    var b = document.createElement('button');
+    b.id = 'ti-fs'; b.type = 'button'; b.title = 'Full screen (f)';
+    b.innerHTML = '<i class="fa-solid fa-expand"></i>';
+    b.style.cssText = 'position:fixed;left:54px;bottom:12px;z-index:10001;width:34px;height:34px;' +
+      'border-radius:50%;display:flex;align-items:center;justify-content:center;' +
+      'background:rgba(255,255,255,.9);color:#6b8ba4;border:1px solid #e5e7eb;cursor:pointer;' +
+      'font-size:14px;padding:0;opacity:.18;transition:opacity .2s';
+    b.addEventListener('mouseenter', function () { b.style.opacity = '1'; });
+    b.addEventListener('mouseleave', function () { b.style.opacity = '.18'; });
+    b.addEventListener('click', function (e) { e.preventDefault(); goFull(); });
+    document.addEventListener('fullscreenchange', function () {
+      b.innerHTML = document.fullscreenElement ? '<i class="fa-solid fa-compress"></i>'
+                                               : '<i class="fa-solid fa-expand"></i>';
+    });
+    document.body.appendChild(b);
+  }
+
+  function homeLink() {            // presenter only: a faint way back to the chapter list
+    if (document.getElementById('ti-home')) return;
+    var a = document.createElement('a');
+    a.id = 'ti-home'; a.href = '../index.html'; a.title = 'Chapter list';
+    a.innerHTML = '<i class="fa-solid fa-house"></i>';
+    a.style.cssText = 'position:fixed;left:14px;bottom:12px;z-index:10001;width:34px;height:34px;' +
+      'border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.9);' +
+      'color:#6b8ba4;border:1px solid #e5e7eb;text-decoration:none;font-size:15px;opacity:.18;transition:opacity .2s';
+    a.addEventListener('mouseenter', function () { a.style.opacity = '1'; });
+    a.addEventListener('mouseleave', function () { a.style.opacity = '.18'; });
+    document.body.appendChild(a);
+  }
+  function start() {
+    homeLink(); fsButton(); Ink.mount();
+    document.addEventListener('keydown', Ink.keys, true);
+  }
+  if (Reveal.isReady()) start(); else Reveal.on('ready', start);
+})();
+</script>
+</body>
+</html>
