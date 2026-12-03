@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=e2d4455efb9022f0d959de95c2261981">
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=64672f9e554f387a25a14958357983c3">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Literacy & Generative Tools for Economists</title>
@@ -28,9 +28,9 @@
           <div style="display: grid; grid-template-columns: 55% 45%; align-items: center; height: 100%;">
             <div style="text-align: left; padding-right: 1em;">
               <h1 style="font-size: 36pt; margin-bottom: 0.3em;">AI Literacy &<br>Generative Tools<br>for Economists</h1>
-              <p style="font-size: 16pt; color: var(--secondary); margin-bottom: 0.5em;">Chapter 25 of 26</p>
-              <p style="font-size: 14pt; color: var(--text-muted);">ECON 3916: Applied Machine Learning for Economists</p>
-              <p style="font-size: 12pt; color: var(--text-muted);">65 min | Presentation + Lab</p>
+              <p style="font-size: 16pt; color: var(--secondary-color); margin-bottom: 0.5em;">Chapter 25 of 26</p>
+              <p style="font-size: 14pt; color: var(--muted-color);">ECON 3916: Applied Machine Learning for Economists</p>
+              <p style="font-size: 12pt; color: var(--muted-color);">65 min | Lab 25 at home</p>
             </div>
             <div style="display: flex; align-items: center; justify-content: center;">
               <img src="figures/figure_003_rag_pipeline.png" alt="RAG pipeline architecture diagram" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
@@ -42,18 +42,19 @@
       <section>
         <section id="learning-objectives">
           <h2>Learning Objectives</h2>
+          <p style="font-size: 18pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> What should you be able to do by the end?</p>
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; margin-top: 1em;">
-            <div class="lo-card" style="background: var(--bg-subtle); padding: 1em; border-radius: 8px; border-left: 4px solid var(--secondary);">
-              <p style="font-size: 11pt; color: var(--secondary); font-weight: bold;">LO1 — Understand</p>
-              <p style="font-size: 13pt;"><strong>Explain</strong> what LLMs, embeddings, and RAG are and how they differ from supervised ML</p>
+            <div class="lo-card" style="background: #f8f6f3; padding: 1em; border-radius: 8px; border-left: 4px solid var(--secondary-color);">
+              <p style="font-size: 14.5pt; color: var(--secondary-color); font-weight: bold;">LO1 — Understand</p>
+              <p style="font-size: 17pt;"><strong>Explain</strong> what large language models (LLMs), embeddings and retrieval-augmented generation (RAG) are, and how they relate to the supervised models you have built</p>
             </div>
-            <div class="lo-card" style="background: var(--bg-subtle); padding: 1em; border-radius: 8px; border-left: 4px solid var(--accent);">
-              <p style="font-size: 11pt; color: var(--accent); font-weight: bold;">LO2 — Apply</p>
-              <p style="font-size: 13pt;"><strong>Use</strong> AI coding tools with effective prompt engineering</p>
+            <div class="lo-card" style="background: #f8f6f3; padding: 1em; border-radius: 8px; border-left: 4px solid var(--accent-color);">
+              <p style="font-size: 14.5pt; color: var(--accent-color); font-weight: bold;">LO2 — Apply</p>
+              <p style="font-size: 17pt;"><strong>Direct</strong> an AI coding agent with specific prompts, and check what it writes</p>
             </div>
-            <div class="lo-card" style="background: var(--bg-subtle); padding: 1em; border-radius: 8px; border-left: 4px solid var(--success);">
-              <p style="font-size: 11pt; color: var(--success); font-weight: bold;">LO3 — Evaluate</p>
-              <p style="font-size: 13pt;"><strong>Evaluate</strong> AI-generated analysis using verification frameworks</p>
+            <div class="lo-card" style="background: #f8f6f3; padding: 1em; border-radius: 8px; border-left: 4px solid var(--success-color);">
+              <p style="font-size: 14.5pt; color: var(--success-color); font-weight: bold;">LO3 — Evaluate</p>
+              <p style="font-size: 17pt;"><strong>Evaluate</strong> AI-generated analysis using verification frameworks</p>
             </div>
           </div>
         </section>
@@ -62,10 +63,11 @@
       <section>
         <section id="retrieval-practice">
           <h2><i class="fas fa-brain"></i> Retrieval Practice</h2>
+          <p style="font-size: 18pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> Which old ideas does today stand on?</p>
           <div style="text-align: left; max-width: 85%; margin: 0 auto;">
-            <p style="font-size: 16pt; margin-bottom: 0.8em;" class="fragment fade-in"><strong>1.</strong> In Ch 23, you converted FOMC minutes into vectors. What technique? <span class="fragment" style="color: var(--accent);">→ TF-IDF</span></p>
-            <p style="font-size: 16pt; margin-bottom: 0.8em;" class="fragment fade-in"><strong>2.</strong> Why can't LASSO directly estimate a treatment effect in DML? <span class="fragment" style="color: var(--accent);">→ Regularization bias shrinks θ toward zero</span></p>
-            <p style="font-size: 16pt;" class="fragment fade-in"><strong>3.</strong> What was the key idea behind cross-fitting? <span class="fragment" style="color: var(--accent);">→ Nuisance model never predicts on its own training data</span></p>
+            <p style="font-size: 21pt; margin-bottom: 0.8em;" class="fragment fade-in"><strong>1.</strong> In Ch 23 you turned FOMC minutes into vectors. With what? <span class="fragment" style="color: var(--accent-color);">→ TF-IDF</span></p>
+            <p style="font-size: 21pt; margin-bottom: 0.8em;" class="fragment fade-in"><strong>2.</strong> Why can&rsquo;t a LASSO coefficient be read as a treatment effect? <span class="fragment" style="color: var(--accent-color);">→ The penalty shrinks the confounders&rsquo; coefficients, so their effect loads onto &theta;&#770;: 6.12 against a true 5.00 in Lab 24</span></p>
+            <p style="font-size: 21pt;" class="fragment fade-in"><strong>3.</strong> What does cross-fitting forbid? <span class="fragment" style="color: var(--accent-color);">→ Nuisance model never predicts on its own training data</span></p>
           </div>
         </section>
       </section>
@@ -73,14 +75,16 @@
       <section>
         <section id="opening-hook">
           <h2><i class="fas fa-gavel"></i> Mata v. Avianca (2023)</h2>
+          <p style="font-size: 18pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> How would a lawyer end up citing cases that do not exist?</p>
           <div style="text-align: left; max-width: 85%; margin: 0 auto;">
-            <p style="font-size: 15pt;" class="fragment fade-in">Attorney Steven Schwartz submitted a legal brief citing <strong>6 federal court decisions</strong></p>
-            <p style="font-size: 15pt;" class="fragment fade-in">Complete with case names, docket numbers, and quoted passages</p>
-            <p style="font-size: 15pt; color: var(--danger);" class="fragment fade-in"><strong>Every single case was fabricated by ChatGPT</strong></p>
-            <p style="font-size: 15pt;" class="fragment fade-in">$5,000 fine + required notification to every named judge</p>
+            <p style="font-size: 19.5pt;" class="fragment fade-in">A lawyer&rsquo;s brief (written by Steven Schwartz, signed by his colleague) cited <strong>six court decisions</strong></p>
+            <p style="font-size: 19.5pt;" class="fragment fade-in">Complete with case names, citations and quoted passages</p>
+            <p style="font-size: 19.5pt; color: var(--danger-color);" class="fragment fade-in"><strong>None of the six exists.</strong> ChatGPT made them up, quotations included.</p>
+            <p class="fragment fade-in" style="font-size: 16pt; color: var(--muted-color);">The six: <em>Varghese v. China Southern Airlines</em>, <em>Shaboon v. Egyptair</em>, <em>Petersen v. Iran Air</em>, <em>Martinez v. Delta Airlines</em>, <em>Estate of Durden v. KLM Royal Dutch Airlines</em>, <em>Miller v. United Airlines</em>.</p>
+            <p style="font-size: 19.5pt;" class="fragment fade-in">USD 5,000, owed jointly by both lawyers and their firm, plus a letter to every judge the fake opinions named as their author</p>
           </div>
-          <div class="fragment fade-in" style="margin-top: 1.5em; padding: 0.8em; background: var(--bg-subtle); border-radius: 8px; border-left: 4px solid var(--accent);">
-            <p style="font-size: 16pt; font-weight: bold; text-align: center;">How would you verify whether an AI-generated economic claim is true?</p>
+          <div class="fragment fade-in" style="margin-top: 1.5em; padding: 0.8em; background: #f8f6f3; border-radius: 8px; border-left: 4px solid var(--accent-color);">
+            <p style="font-size: 21pt; font-weight: bold; text-align: center;">How would you verify whether an AI-generated economic claim is true?</p>
           </div>
         </section>
       </section>
@@ -88,64 +92,90 @@
       <section>
         <section id="concept-bridge">
           <h2>From DML to RAG</h2>
+          <p style="font-size: 18pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> What does Double ML have in common with a chatbot?</p>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2em; margin-top: 1em;">
-            <div style="background: var(--bg-subtle); padding: 1em; border-radius: 8px; text-align: center;">
-              <p style="font-size: 14pt; color: var(--secondary); font-weight: bold;">Chapter 24: DML</p>
-              <p style="font-size: 13pt;">ML → residuals → clean causal estimate</p>
-              <p style="font-size: 12pt; color: var(--text-muted);">Residualizes out <em>confounding</em></p>
+            <div style="background: #f8f6f3; padding: 1em; border-radius: 8px; text-align: center;">
+              <p style="font-size: 18pt; color: var(--secondary-color); font-weight: bold;">Chapter 24: DML</p>
+              <p style="font-size: 17pt;">ML → residuals → a causal estimate, if the controls cover the confounders</p>
+              <p style="font-size: 15.5pt; color: var(--muted-color);">Let ML predict; held-out folds keep it from grading its own work</p>
             </div>
-            <div style="background: var(--bg-subtle); padding: 1em; border-radius: 8px; text-align: center;">
-              <p style="font-size: 14pt; color: var(--accent); font-weight: bold;">Chapter 25: RAG</p>
-              <p style="font-size: 13pt;">Retrieved docs → grounded context → verifiable output</p>
-              <p style="font-size: 12pt; color: var(--text-muted);">Residualizes out <em>hallucination</em></p>
+            <div style="background: #f8f6f3; padding: 1em; border-radius: 8px; text-align: center;">
+              <p style="font-size: 18pt; color: var(--accent-color); font-weight: bold;">Chapter 25: RAG</p>
+              <p style="font-size: 17pt;">Retrieved docs → grounded context → verifiable output</p>
+              <p style="font-size: 15.5pt; color: var(--muted-color);">Let the model write; documents you can check keep it grounded</p>
             </div>
           </div>
-          <p style="font-size: 14pt; margin-top: 1.5em; text-align: center; color: var(--primary);">Same epistemic discipline — checking assumptions, verifying outputs, understanding what can go wrong</p>
+          <p style="font-size: 18pt; margin-top: 1.5em; text-align: center; color: var(--primary-color);">Same rule both times: <strong>nothing grades its own work.</strong></p>
+          <p class="fragment" style="font-size: 17pt; text-align: center; margin-top: 0.6em;">The same leak in LLM research: a model trained through 2025 has read 2024&rsquo;s CPI, so &ldquo;forecasting&rdquo; 2024 tests its memory (look-ahead bias).</p>
         </section>
       </section>
 
       <section class="section-divider" data-state="is-section-divider">
         <section id="section-1-divider">
           <h1 style="font-size: 36pt;">Section 1</h1>
-          <h2 style="font-size: 24pt; color: var(--secondary);">From Traditional ML to Language Models</h2>
+          <h2 style="font-size: 24pt; color: var(--secondary-color);">From Traditional ML to Language Models</h2>
         </section>
       </section>
 
       <section>
         <section id="llm-mechanism">
           <h2>LLMs Are Conditional Probability Machines</h2>
+          <p style="font-size: 18pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> What is a chatbot actually computing?</p>
           <div style="text-align: center; margin: 1em 0;">
             <p style="font-size: 18pt;">$$P(w_{t+1} \mid w_1, w_2, \ldots, w_t)$$</p>
           </div>
           <div style="text-align: left; max-width: 85%; margin: 0 auto;">
-            <p style="font-size: 14pt;" class="fragment fade-in">Given all previous tokens, predict the <strong>next token</strong></p>
-            <p style="font-size: 14pt;" class="fragment fade-in">No fact database. No verification. Just <strong>pattern matching at scale</strong></p>
-            <p style="font-size: 14pt;" class="fragment fade-in">When ChatGPT writes "CPI was 3.2%," it's producing a high-probability token sequence — the number may or may not be correct</p>
+            <p style="font-size: 18pt;" class="fragment fade-in">Training is supervised learning on text: the label is the next <strong>token</strong> (a word or piece of a word, like Ch 23&rsquo;s tokens)</p>
+            <p style="font-size: 18pt;" class="fragment fade-in">The model itself stores no table of facts and checks nothing. A chatbot with web search or tools can look things up, but it still writes the answer token by token.</p>
+            <p style="font-size: 18pt;" class="fragment fade-in">When a chatbot writes &ldquo;CPI was 3.2%,&rdquo; it is producing a likely sequence of tokens. The number may or may not be right.</p>
           </div>
         </section>
       </section>
 
       <section>
         <section id="token-prediction-figure">
-          <h2>Next-Token Prediction in Action</h2>
-          <div style="display: flex; justify-content: center; margin-top: 0.3em;">
-            <img src="figures/figure_001_token_prediction.png" alt="Probability distribution over candidate next tokens for 'The Federal Reserve raised interest ___' showing 'rates' at 42% probability" style="width: 65%; border-radius: 8px;">
-          </div>
-          <p style="font-size: 12pt; color: var(--text-muted); margin-top: 0.3em;">The model assigns probabilities to every possible next token. "Rates" is most likely — but the model doesn't <em>know</em> what the Fed actually did.</p>
+          <h2><i class="fa-solid fa-dice" style="color: var(--accent-color);"></i> Next-Token Prediction in Action</h2>
+          <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> Why can the same question get two different answers?</p>
+          <div id="t25-tok" class="mathjax_ignore tex2jax_ignore">
+        <p style="font-size: 19pt; margin: 0 0 2px;">Prompt: <em>&ldquo;The Federal Reserve raised interest ___&rdquo;</em></p>
+        <p style="font-size: 14.5pt; color: var(--muted-color); margin: 0 0 6px;">Temperature rescales the probabilities before sampling: p<sup>1/T</sup>, then renormalise. Below 1 sharpens; above 1 flattens.</p>
+        <div style="display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; align-items: start;">
+         <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="inherit" style="width:100%;display:block" role="img" aria-label="Probabilities of eight candidate next tokens; rates is the most likely."></svg>
+         <div>
+          <div style="font-size: 18pt;">Temperature: <input type="range" min="1" max="20" step="1" value="10" style="width: 55%; vertical-align: middle;"> <b class="t25-t"></b></div>
+          <p class="t25-msg" style="font-size: 17pt; margin: 10px 0;"></p>
+          <button class="t25-go" style="font-size: 17pt; padding: 8px 18px; border-radius: 8px; border: 2px solid #6B8BA4; background: white; cursor: pointer;">Ask it 5 times</button>
+          <div class="t25-out" style="font-size: 17pt; margin-top: 10px; min-height: 2.4em;"></div>
+         </div>
+        </div>
+        <p style="font-size: 11pt; color: var(--muted-color); margin-top: 6px;">Illustration: probabilities made up. &lsquo;other&rsquo; stands for thousands of rare tokens; at high temperature they gain far more than one bar shows.</p>
+       </div>
+       <script>(function(){var T=[["rates", 0.42], ["rate", 0.28], ["concerns", 0.08], ["prices", 0.06], ["levels", 0.05], ["spending", 0.04], ["risks", 0.03], ["other", 0.04]],box=document.getElementById("t25-tok");if(!box)return;var s=box.querySelector("svg"),sl=box.querySelector("input"),tt=box.querySelector(".t25-t"),msg=box.querySelector(".t25-msg"),go=box.querySelector(".t25-go"),out=box.querySelector(".t25-out"),NS="http://www.w3.org/2000/svg";
+function el(t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;s.appendChild(e);return e;}
+function probs(){var t=+sl.value/10,w=T.map(function(r){return Math.pow(r[1],1/t);}),z=w.reduce(function(a,b){return a+b;},0);return w.map(function(x){return x/z;});}
+function draw(){var p=probs(),t=+sl.value/10;while(s.firstChild)s.removeChild(s.firstChild);
+T.forEach(function(r,i){var y=8+i*36,w=440*p[i];el("text",{x:110,y:y+22,"font-size":21,"text-anchor":"end",fill:"#2D2D2D"},r[0]);
+el("rect",{x:120,y:y+4,width:Math.max(w,1),height:24,rx:4,fill:i?"#6B8BA4":"#C47B5A"});el("text",{x:126+w,y:y+23,"font-size":19,fill:"#2D2D2D"},Math.round(p[i]*100)+"%");});
+tt.textContent=t.toFixed(1);msg.innerHTML=t<=0.2?"Near 0: it almost always says <b>rates</b>.":(t<1?"Below 1: likely words gain share, rare ones shrink.":(t==1?"At 1: it samples the probabilities as they are.":"Above 1: unlikely words come up more often."));}
+function sample(){var p=probs(),r=[],i,u,c;for(i=0;i<5;i++){u=Math.random();c=0;for(var j=0;j<p.length;j++){c+=p[j];if(u<=c){r.push(T[j][0]);break;}}if(r.length<i+1)r.push(T[T.length-1][0]);}
+out.innerHTML=r.map(function(w){return '<span style="display:inline-block;margin:2px 4px;padding:2px 10px;border-radius:12px;background:#f0f5f8;">'+w+'</span>';}).join("");}
+sl.addEventListener("input",function(){draw();out.innerHTML="";});["change","pointerup"].forEach(function(ev){sl.addEventListener(ev,function(){sl.blur();});});
+go.addEventListener("click",function(){sample();go.blur();});draw();})();</script>
         </section>
       </section>
 
       <section>
         <section id="stochastic-parrots">
           <h2>Stochastic Parrots</h2>
+          <p style="font-size: 18pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> Can the model tell a true sentence from a false one?</p>
           <div style="text-align: left; max-width: 85%; margin: 0 auto;">
-            <p style="font-size: 14pt;">Bender et al. (2021): LLMs produce fluent text by <strong>stitching together statistical patterns</strong> without understanding meaning</p>
-            <div style="margin: 1em 0; padding: 0.8em; background: var(--bg-subtle); border-radius: 8px;">
-              <p style="font-size: 14pt; text-align: center;"><em>"The unemployment rate fell to 3.4% in January 2023"</em></p>
-              <p style="font-size: 12pt; text-align: center; color: var(--text-muted);">↑ Not a verified fact. A high-probability token sequence.</p>
+            <p style="font-size: 18pt;">Bender et al. (2021) argue that LLMs <strong>stitch together patterns of words</strong> with no reference to meaning</p>
+            <div style="margin: 1em 0; padding: 0.8em; background: #f8f6f3; border-radius: 8px;">
+              <p style="font-size: 18pt; text-align: center;"><em>"The unemployment rate fell to 3.4% in January 2023"</em></p>
+              <p style="font-size: 15.5pt; text-align: center; color: var(--muted-color);">↑ True as first reported (BLS: 3.4%; the revised series now reads 3.5%). The model writes a false sentence the same way.</p>
             </div>
-            <p style="font-size: 14pt;" class="fragment fade-in">Like a parrot reproducing speech without comprehension</p>
-            <p style="font-size: 14pt;" class="fragment fade-in">The number might be correct. It might not. <strong>The model cannot tell the difference.</strong></p>
+            <p style="font-size: 18pt;" class="fragment fade-in">Like a parrot reproducing speech without comprehension</p>
+            <p style="font-size: 18pt;" class="fragment fade-in">The number might be right. It might not. <strong>Nothing in the sentence tells you which.</strong> Only a source can.</p>
           </div>
         </section>
       </section>
@@ -153,70 +183,66 @@
       <section>
         <section id="embeddings">
           <h2>From TF-IDF to Embeddings</h2>
+          <p style="font-size: 18pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> How do you put meaning into numbers?</p>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; margin-top: 0.5em;">
             <div style="text-align: center;">
-              <p style="font-size: 14pt; font-weight: bold; color: var(--secondary);">Ch 23: TF-IDF (Sparse)</p>
-              <p style="font-size: 12pt;">One dimension per word<br>Mostly zeros<br>No meaning captured</p>
+              <p style="font-size: 18pt; font-weight: bold; color: var(--secondary-color);">Ch 23: TF-IDF (Sparse)</p>
+              <p style="font-size: 15.5pt;">One dimension per word<br>Mostly zeros<br>Matches words, not meanings</p>
             </div>
             <div style="text-align: center;">
-              <p style="font-size: 14pt; font-weight: bold; color: var(--accent);">Ch 25: Embeddings (Dense)</p>
-              <p style="font-size: 12pt;">384–1536 dimensions<br>Every dimension carries info<br>Similar meanings cluster</p>
+              <p style="font-size: 18pt; font-weight: bold; color: var(--accent-color);">Ch 25: Embeddings (Dense)</p>
+              <p style="font-size: 15.5pt;">A few hundred to a few thousand dimensions<br>Few zeros<br>Similar meanings sit close</p>
             </div>
           </div>
           <div style="text-align: center; margin-top: 0.8em;">
-            <p style="font-size: 14pt;">$$\text{embed}(\text{"inflation expectations"}) \approx \text{embed}(\text{"price forecasts"})$$</p>
+            <p style="font-size: 18pt;">$$\cos\big(\text{embed}(\text{“inflation expectations”}),\ \text{embed}(\text{“price forecasts”})\big) \text{ is high}$$</p>
           </div>
         </section>
       </section>
 
       <section>
         <section id="embeddings-figure">
-          <h2>Sparse vs Dense Representations</h2>
-          <div style="display: flex; justify-content: center;">
-            <img src="figures/figure_002_tfidf_vs_embeddings.png" alt="TF-IDF produces scattered points while embeddings cluster documents by semantic meaning — monetary, fiscal, and trade policy documents form distinct groups" style="width: 70%; border-radius: 8px;">
-          </div>
+          <h2><i class="fa-solid fa-diagram-project" style="color: var(--accent-color);"></i> Similar Meaning, No Shared Word</h2>
+          <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> Why does TF-IDF miss a match a person sees at once?</p>
+          <div class="mathjax_ignore tex2jax_ignore"><svg viewBox="0 0 1160 330" xmlns="http://www.w3.org/2000/svg" font-family="inherit" style="width:100%;display:block" role="img" aria-label="Left: inflation expectations and price forecasts share no word, so their TF-IDF vectors have cosine zero. Right: an illustrative map where phrases with similar meanings sit close together."><text x="260" y="24" font-size="18" font-weight="700" text-anchor="middle" fill="#6B8BA4">TF-IDF: one column per word</text><text x="150" y="62" font-size="15" text-anchor="middle" fill="#6B645E">inflation</text><text x="250" y="62" font-size="15" text-anchor="middle" fill="#6B645E">expectations</text><text x="350" y="62" font-size="15" text-anchor="middle" fill="#6B645E">price</text><text x="450" y="62" font-size="15" text-anchor="middle" fill="#6B645E">forecasts</text><rect x="110" y="82" width="80" height="40" rx="6" fill="#C47B5A"/><text x="150" y="109" font-size="18" text-anchor="middle" fill="white">1</text><rect x="210" y="82" width="80" height="40" rx="6" fill="#C47B5A"/><text x="250" y="109" font-size="18" text-anchor="middle" fill="white">1</text><rect x="310" y="82" width="80" height="40" rx="6" fill="#f3f1ee"/><text x="350" y="109" font-size="18" text-anchor="middle" fill="#6B645E">0</text><rect x="410" y="82" width="80" height="40" rx="6" fill="#f3f1ee"/><text x="450" y="109" font-size="18" text-anchor="middle" fill="#6B645E">0</text><rect x="110" y="138" width="80" height="40" rx="6" fill="#f3f1ee"/><text x="150" y="165" font-size="18" text-anchor="middle" fill="#6B645E">0</text><rect x="210" y="138" width="80" height="40" rx="6" fill="#f3f1ee"/><text x="250" y="165" font-size="18" text-anchor="middle" fill="#6B645E">0</text><rect x="310" y="138" width="80" height="40" rx="6" fill="#C47B5A"/><text x="350" y="165" font-size="18" text-anchor="middle" fill="white">1</text><rect x="410" y="138" width="80" height="40" rx="6" fill="#C47B5A"/><text x="450" y="165" font-size="18" text-anchor="middle" fill="white">1</text><text x="30" y="108" font-size="14" fill="#2D2D2D">A</text><text x="30" y="164" font-size="14" fill="#2D2D2D">B</text><text x="260" y="212" font-size="15" text-anchor="middle" fill="#6B645E">cosine = a&middot;b / (|a| |b|): 1 = same direction, 0 = nothing shared</text><text x="260" y="240" font-size="17" text-anchor="middle" fill="#2D2D2D">A = &ldquo;inflation expectations&rdquo;, B = &ldquo;price forecasts&rdquo;</text><text x="260" y="276" font-size="20" font-weight="700" text-anchor="middle" fill="#A85C5C">No word in common: cosine = 0</text><text x="260" y="304" font-size="15" text-anchor="middle" fill="#6B645E">To TF-IDF they are as unrelated as any two phrases can be.</text><g class="fragment"><text x="850" y="24" font-size="18" font-weight="700" text-anchor="middle" fill="#5E8C61">Embeddings: nearby = used in similar contexts</text><rect x="580" y="40" width="540" height="270" rx="10" fill="#fbfaf8" stroke="#e3ded5"/><circle cx="690" cy="92" r="7" fill="#C47B5A"/><text x="701" y="97" font-size="15" fill="#2D2D2D">inflation expectations</text><circle cx="760" cy="128" r="7" fill="#C47B5A"/><text x="771" y="133" font-size="15" fill="#2D2D2D">price forecasts</text><circle cx="668" cy="150" r="7" fill="#C47B5A"/><text x="679" y="155" font-size="15" fill="#2D2D2D">expected price growth</text><circle cx="960" cy="98" r="7" fill="#6B8BA4"/><text x="971" y="103" font-size="15" fill="#2D2D2D">rate hike</text><circle cx="1020" cy="140" r="7" fill="#6B8BA4"/><text x="1031" y="145" font-size="15" fill="#2D2D2D">tighter policy</text><circle cx="760" cy="262" r="7" fill="#5E8C61"/><text x="771" y="267" font-size="15" fill="#2D2D2D">jobless claims</text><circle cx="900" cy="250" r="7" fill="#5E8C61"/><text x="911" y="255" font-size="15" fill="#2D2D2D">unemployment rate</text><ellipse cx="730" cy="124" rx="120" ry="58" fill="none" stroke="#C47B5A" stroke-dasharray="5 5"/><text x="850" y="326" font-size="13" text-anchor="middle" fill="#6B645E">Illustration: positions made up. Opposites can sit close too: &lsquo;rate hike&rsquo; and &lsquo;rate cut&rsquo;.</text></g></svg></div>
+          <p class="fragment" style="font-size: 15pt; text-align: center; margin-top: 6px;">Embedding search finds paraphrases: a question about &ldquo;price forecasts&rdquo; finds &ldquo;inflation expectations&rdquo;. Most RAG systems also keep a keyword score (BM25, a TF-IDF cousin) for exact terms.</p>
         </section>
       </section>
 
       <section>
         <section id="poll-1">
-          <h2><i class="fas fa-chart-bar"></i> Class Poll</h2>
-          <p style="font-size: 15pt; margin-bottom: 1em;">An LLM says "US inflation was 3.1% in December 2024." What is this statement?</p>
-          <div class="poll-grid" data-poll-id="ch25-econ3916-poll-1">
-            <div class="poll-option" data-value="A">A verified fact from the model's database</div>
-            <div class="poll-option" data-value="B">A statistical prediction based on economic models</div>
-            <div class="poll-option" data-value="C">A high-probability token sequence based on training patterns</div>
-            <div class="poll-option" data-value="D">Definitely a hallucination</div>
+          <h2><i class="fa-solid fa-chart-bar" style="color: var(--accent-color);"></i> Poll: What Is This Sentence?</h2>
+          <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> Where did that number come from?</p>
+          <p style="font-size: 17pt; font-weight: 600; margin: 4px 0 0;">A chatbot with no web search says &ldquo;US inflation was 3.1% in December 2024.&rdquo; What is this statement?</p>
+          <div class="poll-grid" data-poll-id="ch25-econ3916-poll-1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; font-size: 14.5pt;">
+            <div class="poll-option" data-choice="A" style="background: #f0f5f8; padding: 10px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; border: 3px solid transparent;">A) A verified fact from the model&rsquo;s database</div>
+            <div class="poll-option" data-choice="B" style="background: #f0f5f8; padding: 10px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; border: 3px solid transparent;">B) A statistical prediction based on economic models</div>
+            <div class="poll-option" data-choice="C" style="background: #f0f5f8; padding: 10px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; border: 3px solid transparent;">C) A high-probability token sequence based on training patterns</div>
+            <div class="poll-option" data-choice="D" style="background: #f0f5f8; padding: 10px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; border: 3px solid transparent;">D) A hallucination, which you can tell from the wording</div>
           </div>
-          <div data-poll-results="ch25-econ3916-poll-1" style="display:none;"></div>
+          <div class="fragment fade-up" style="margin-top: 10px;">
+            <div class="poll-results-chart" data-poll-id="ch25-econ3916-poll-1" style="display:flex; gap:20px; align-items:flex-end; justify-content:center; height:84px; margin:0 300px 26px;"></div>
+            <div class="key-result"><p><strong>C.</strong> With no search, the model continued the sentence with likely tokens; it looked nothing up. The BLS figure for December 2024 is 2.9% (core: 3.2%), so this one is wrong, and it reads exactly like a fact: nothing in the wording gives it away.</p></div>
+          </div>
         </section>
       </section>
 
-      <section>
-        <section id="poll-1-reveal">
-          <h2>Answer: (C) High-Probability Token Sequence</h2>
-          <div style="text-align: left; max-width: 85%; margin: 0 auto;">
-            <p style="font-size: 14pt;" class="fragment fade-in"><strong>(A) Wrong:</strong> LLMs don't have a "database" they query</p>
-            <p style="font-size: 14pt;" class="fragment fade-in"><strong>(B) Wrong:</strong> LLMs aren't running economic forecasting models</p>
-            <p style="font-size: 14pt; color: var(--accent);" class="fragment fade-in"><strong>(C) Correct:</strong> The model generates tokens statistically likely to follow "US inflation was." The number might happen to be correct — we just can't tell from the model alone.</p>
-            <p style="font-size: 14pt;" class="fragment fade-in"><strong>(D) Wrong:</strong> "Definitely" goes too far — from the model alone you cannot tell; only a source like BLS can</p>
-          </div>
-        </section>
-      </section>
+      
 
       <section>
         <section id="discussion-1">
           <h2><i class="fas fa-comments"></i> Discussion: When Should You Trust AI?</h2>
+          <p style="font-size: 18pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> When would you put an AI&rsquo;s number in your paper?</p>
           <div style="text-align: left; max-width: 85%; margin: 0 auto;">
-            <p style="font-size: 15pt; margin-bottom: 1em;"><strong>Think-Pair-Share (4 min)</strong></p>
-            <p style="font-size: 14pt;">"When should you trust an AI-generated economic claim? What verification would you need before including it in a research paper?"</p>
-            <div style="margin-top: 1em; padding: 0.8em; background: var(--bg-subtle); border-radius: 8px;">
-              <p style="font-size: 12pt;"><strong>Pair prompts:</strong></p>
-              <p style="font-size: 12pt;">• Trust AI more for qualitative summaries or quantitative claims?</p>
-              <p style="font-size: 12pt;">• Trusting AI to write code vs. stating facts — same or different?</p>
-              <p style="font-size: 12pt;">• How is this like trusting a Wikipedia article?</p>
+            <p style="font-size: 19.5pt; margin-bottom: 1em;"><strong>Think-Pair-Share (4 min)</strong></p>
+            <p style="font-size: 18pt;">"When should you trust an AI-generated economic claim? What verification would you need before including it in a research paper?"</p>
+            <div class="fragment" style="margin-top: 1em; padding: 0.8em; background: #f8f6f3; border-radius: 8px;">
+              <p style="font-size: 15.5pt;"><strong>Pair prompts:</strong></p>
+              <p style="font-size: 15.5pt;">• Trust AI more for qualitative summaries or quantitative claims?</p>
+              <p style="font-size: 15.5pt;">• Trusting AI to write code vs. stating facts — same or different?</p>
+              <p style="font-size: 15.5pt;">• How is this like trusting a Wikipedia article?</p>
             </div>
-                    <p style="margin-top: 14px; font-size: 14pt; color: var(--muted-color);"><i class="fa-regular fa-clock"></i> Press <strong>4</strong> to start the timer.</p>
+                    <p style="margin-top: 14px; font-size: 18pt; color: var(--muted-color);"><i class="fa-regular fa-clock"></i> Press <strong>4</strong> to start the timer.</p>
         </div>
         </section>
       </section>
@@ -224,83 +250,85 @@
       <section class="section-divider" data-state="is-section-divider">
         <section id="section-2-divider">
           <h1 style="font-size: 36pt;">Section 2</h1>
-          <h2 style="font-size: 24pt; color: var(--secondary);">AI-Assisted Development</h2>
+          <h2 style="font-size: 24pt; color: var(--secondary-color);">AI-Assisted Development</h2>
         </section>
       </section>
 
       <section>
         <section id="coding-spectrum">
           <h2>The AI Coding Tool Spectrum</h2>
-          <table style="font-size: 13pt; width: 90%; margin: 1em auto;">
+          <p style="font-size: 18pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> How much of the work do you hand over?</p>
+          <style>#coding-spectrum td, #coding-spectrum th { font-size: 16pt !important; padding: 8px 12px !important; }</style>
+          <table style="font-size: 17pt; width: 94%; margin: 0.6em auto;">
             <thead>
               <tr><th style="width: 20%;">Mode</th><th style="width: 35%;">What It Does</th><th style="width: 45%;">Example</th></tr>
             </thead>
             <tbody>
               <tr class="fragment fade-in"><td><strong>Autocomplete</strong></td><td>Predicts next few tokens as you type</td><td><code>df.groupby('state')</code> → <code>.agg({'income': 'median'})</code></td></tr>
               <tr class="fragment fade-in"><td><strong>Chat</strong></td><td>Answers code questions</td><td>"How do I compute robust SEs in statsmodels?"</td></tr>
-              <tr class="fragment fade-in"><td><strong>Agentic</strong></td><td>Plans and executes multi-step tasks</td><td>"Download FRED data, merge, run regression, plot"</td></tr>
+              <tr class="fragment fade-in"><td><strong>Agentic</strong></td><td>Plans multi-step tasks and uses tools: runs code, reads files, searches</td><td>"Download FRED data, merge, run regression, plot"</td></tr>
             </tbody>
           </table>
-          <p style="font-size: 13pt; color: var(--danger); margin-top: 0.5em;" class="fragment fade-in">Risk increases from left to right — agentic mode can spread subtle errors with no warning</p>
+          <p style="font-size: 17pt; color: var(--danger-color); margin-top: 0.5em;" class="fragment fade-in">Risk grows down the table: an agent can repeat one subtle error across many files. Read every change. Lab 25 uses the agent end.</p>
+        </section>
+      </section>
+
+      <section>
+        <section id="poll-2">
+          <h2><i class="fa-solid fa-chart-bar" style="color: var(--accent-color);"></i> Poll: Faster or Slower?</h2>
+          <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> Do AI tools make experienced programmers faster?</p>
+          <p style="font-size: 18pt; margin: 6px 0 12px; line-height: 1.45;">A 2025 experiment (METR): 16 experienced open-source developers, 246 real tasks in projects they knew well. A coin flip decided, task by task, whether AI tools were allowed.</p>
+          <p style="font-size: 19pt; font-weight: 600; margin: 4px 0 0;">Guess: how much faster (+) or slower (&minus;) were they with AI allowed? Type a percent.</p>
+          <div class="poll-number" data-poll-id="ch25-econ3916-poll2-metr-guess" data-poll-voting data-min="-50" data-max="100" data-step="1" data-unit="%" style="margin-top: 10px;"></div>
         </section>
       </section>
 
       <section>
         <section id="productivity-paradox">
-          <h2>The Productivity Paradox</h2>
-          <div style="display: flex; justify-content: center; margin: 0.5em 0;">
-            <img src="figures/figure_005_productivity_comparison.png" alt="METR study actual (-19%) vs perceived (+20%) vs Peng et al. (+55.8%)" style="width: 80%; border-radius: 8px;">
+          <h2><i class="fa-solid fa-gauge-high" style="color: var(--accent-color);"></i> The Productivity Paradox</h2>
+          <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> How far apart were the feeling and the measurement?</p>
+          <div class="mathjax_ignore tex2jax_ignore"><svg viewBox="0 0 1160 300" xmlns="http://www.w3.org/2000/svg" font-family="inherit" style="width:100%;display:block" role="img" aria-label="Peng et al. 2023: +55.8% faster; Cui et al. 2026: +26% more tasks done; METR 2025, felt: +20% faster (their estimate); METR 2025, measured: -19% longer"><line x1="640" x2="640" y1="10" y2="290" stroke="#2D2D2D" stroke-width="1.5"/><line x1="500" x2="500" y1="10" y2="290" stroke="#eee"/><text x="500" y="298" font-size="13" text-anchor="middle" fill="#6B645E">-20%</text><line x1="780" x2="780" y1="10" y2="290" stroke="#eee"/><text x="780" y="298" font-size="13" text-anchor="middle" fill="#6B645E">+20%</text><line x1="920" x2="920" y1="10" y2="290" stroke="#eee"/><text x="920" y="298" font-size="13" text-anchor="middle" fill="#6B645E">+40%</text><line x1="1060" x2="1060" y1="10" y2="290" stroke="#eee"/><text x="1060" y="298" font-size="13" text-anchor="middle" fill="#6B645E">+60%</text><text x="340" y="36" font-size="19" font-weight="700" text-anchor="end" fill="#2D2D2D">Peng et al. 2023</text><text x="340" y="56" font-size="15" text-anchor="end" fill="#6B645E">one set task, controlled experiment</text><rect x="640" y="24" width="390.5999999999999" height="28" rx="4" fill="#5E8C61"/><text x="1038.6" y="44" font-size="18" font-weight="700" text-anchor="start" fill="#5E8C61">+55.8% faster</text><text x="340" y="90" font-size="19" font-weight="700" text-anchor="end" fill="#2D2D2D">Cui et al. 2026</text><text x="340" y="110" font-size="15" text-anchor="end" fill="#6B645E">3 companies, 4,867 developers</text><rect x="640" y="78" width="182" height="28" rx="4" fill="#5E8C61"/><text x="830" y="98" font-size="18" font-weight="700" text-anchor="start" fill="#5E8C61">+26% more tasks done</text><text x="340" y="144" font-size="19" font-weight="700" text-anchor="end" fill="#2D2D2D">METR 2025, felt</text><text x="340" y="164" font-size="15" text-anchor="end" fill="#6B645E">same developers, afterwards</text><rect x="640" y="132" width="140" height="28" rx="4" fill="#B7791F"/><text x="788" y="152" font-size="18" font-weight="700" text-anchor="start" fill="#B7791F">+20% faster (their estimate)</text><text x="340" y="198" font-size="19" font-weight="700" text-anchor="end" fill="#2D2D2D">METR 2025, measured</text><text x="340" y="218" font-size="15" text-anchor="end" fill="#6B645E">16 developers, own projects, early-2025 tools</text><rect x="507" y="186" width="133" height="28" rx="4" fill="#A85C5C"/><text x="499" y="206" font-size="18" font-weight="700" text-anchor="end" fill="#A85C5C">19% longer</text></svg></div>
+          <div class="fragment fade-up" style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; margin-top: 4px;">
+            <div class="poll-number-results" data-poll-id="ch25-econ3916-poll2-metr-guess" data-min="-50" data-max="100" data-unit="%" data-ref="-19" data-ref-label="METR measured: -19%" data-waiting="Waiting for the room&rsquo;s guesses."></div>
+            <div class="key-result"><p>They took <strong>19% longer</strong> with AI allowed. Before, they expected to be 24% faster; afterwards they <em>believed</em> they had been 20% faster. Measure; do not trust the feeling.</p></div>
           </div>
-          <div style="text-align: center;">
-            <p style="font-size: 14pt; margin-top: 0.5em;" class="fragment fade-in">Perception gap: <strong>~40 percentage points</strong></p>
-            <p style="font-size: 13pt; color: var(--text-muted);" class="fragment fade-in">Simple tasks: AI accelerates. Complex tasks: AI may slow you down.</p>
-          </div>
+          <p style="font-size: 11pt; color: var(--muted-color); margin-top: 6px;">Peng et al. (2023), a JavaScript web-server task; Cui et al., <em>Management Science</em> (2026), field experiments at three companies; METR (2025), arXiv 2507.09089. Three different measures: time on one task, tasks completed, time on real tasks.</p>
         </section>
       </section>
 
       <section>
         <section id="comparative-advantage">
           <h2>Comparative Advantage with AI</h2>
+          <p style="font-size: 18pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> Which tasks should you keep?</p>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; margin-top: 1em;">
-            <div style="background: var(--bg-subtle); padding: 1em; border-radius: 8px; border-left: 4px solid var(--success);">
-              <p style="font-size: 14pt; font-weight: bold; color: var(--success);">Your Advantage</p>
-              <p style="font-size: 13pt;">Domain knowledge<br>Causal reasoning<br>Identification strategy<br>Economic interpretation<br>Judgment calls</p>
+            <div style="background: #f8f6f3; padding: 1em; border-radius: 8px; border-left: 4px solid var(--success-color);">
+              <p style="font-size: 18pt; font-weight: bold; color: var(--success-color);">Keep (your time is worth most here)</p>
+              <p style="font-size: 17pt;">Domain knowledge<br>Causal reasoning<br>Identification strategy<br>Economic interpretation<br>Judgment calls</p>
             </div>
-            <div style="background: var(--bg-subtle); padding: 1em; border-radius: 8px; border-left: 4px solid var(--secondary);">
-              <p style="font-size: 14pt; font-weight: bold; color: var(--secondary);">AI's Advantage</p>
-              <p style="font-size: 13pt;">Data loading code<br>Table formatting<br>Matplotlib styling<br>Library syntax<br>Boilerplate setup</p>
+            <div style="background: #f8f6f3; padding: 1em; border-radius: 8px; border-left: 4px solid var(--secondary-color);">
+              <p style="font-size: 18pt; font-weight: bold; color: var(--secondary-color);">Hand over (the tool&rsquo;s cost is lowest here)</p>
+              <p style="font-size: 17pt;">Data loading code<br>Table formatting<br>Matplotlib styling<br>Library syntax<br>Boilerplate setup</p>
             </div>
           </div>
-          <p style="font-size: 13pt; margin-top: 1em; text-align: center; color: var(--accent);">When debugging AI code takes longer than writing it yourself → you've violated comparative advantage</p>
+          <p style="font-size: 17pt; margin-top: 1em; text-align: center; color: var(--accent-color);">Even if AI got better at everything, you would still keep the tasks where your edge is largest. When fixing its code takes longer than writing it, you handed over the wrong task.</p>
         </section>
       </section>
 
-      <section>
-        <section id="poll-2">
-          <h2><i class="fas fa-chart-bar"></i> Class Poll</h2>
-          <p style="font-size: 15pt; margin-bottom: 1em;">The METR study found that experienced developers using AI tools were:</p>
-          <div class="poll-grid" data-poll-id="ch25-econ3916-poll-2">
-            <div class="poll-option" data-value="A">55% faster</div>
-            <div class="poll-option" data-value="B">26% faster</div>
-            <div class="poll-option" data-value="C">About the same speed</div>
-            <div class="poll-option" data-value="D">19% slower</div>
-          </div>
-          <div data-poll-results="ch25-econ3916-poll-2" style="display:none;"></div>
-        </section>
-      </section>
+      
 
       <section>
         <section id="discussion-2">
           <h2><i class="fas fa-comments"></i> Your Comparative Advantage</h2>
+          <p style="font-size: 18pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> What can you do that the tool cannot?</p>
           <div style="text-align: left; max-width: 85%; margin: 0 auto;">
-            <p style="font-size: 15pt; margin-bottom: 1em;"><strong>Open Discussion (5 min)</strong></p>
-            <p style="font-size: 14pt;">"What is YOUR comparative advantage over AI?"</p>
-            <div style="margin-top: 1em; padding: 0.8em; background: var(--bg-subtle); border-radius: 8px;">
-              <p style="font-size: 12pt;">• Which parts of your labs could AI have done?</p>
-              <p style="font-size: 12pt;">• Could AI have chosen the right treatment variable in Ch 24?</p>
-              <p style="font-size: 12pt;">• What happens as AI improves? Does your advantage shift?</p>
+            <p style="font-size: 19.5pt; margin-bottom: 1em;"><strong>Open Discussion (5 min)</strong></p>
+            <p style="font-size: 18pt;">"What is YOUR comparative advantage over AI?"</p>
+            <div class="fragment" style="margin-top: 1em; padding: 0.8em; background: #f8f6f3; border-radius: 8px;">
+              <p style="font-size: 15.5pt;">• Which parts of your labs could AI have done?</p>
+              <p style="font-size: 15.5pt;">• Could AI have chosen the treatment and the controls in Lab 24?</p>
+              <p style="font-size: 15.5pt;">• What happens as AI improves? Does your advantage shift?</p>
             </div>
-                    <p style="margin-top: 14px; font-size: 14pt; color: var(--muted-color);"><i class="fa-regular fa-clock"></i> Press <strong>5</strong> to start the timer.</p>
+                    <p style="margin-top: 14px; font-size: 18pt; color: var(--muted-color);"><i class="fa-regular fa-clock"></i> Press <strong>5</strong> to start the timer.</p>
         </div>
         </section>
       </section>
@@ -308,178 +336,171 @@
       <section class="section-divider" data-state="is-section-divider">
         <section id="section-3-divider">
           <h1 style="font-size: 36pt;">Section 3</h1>
-          <h2 style="font-size: 24pt; color: var(--secondary);">RAG: Grounding AI in Evidence</h2>
+          <h2 style="font-size: 24pt; color: var(--secondary-color);">RAG: Grounding AI in Evidence</h2>
         </section>
       </section>
 
       <section>
         <section id="hallucination">
           <h2>The Hallucination Problem</h2>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1em; margin-top: 1em;">
-            <div style="background: var(--bg-subtle); padding: 1em; border-radius: 8px; text-align: center;">
-              <p style="font-size: 28pt; font-weight: bold; color: var(--danger);">81%</p>
-              <p style="font-size: 12pt;">FinanceBench questions GPT-4-Turbo got wrong or refused, with retrieval</p>
+          <p style="font-size: 18pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> Does giving the model the documents fix it?</p>
+          <p style="font-size: 17pt; margin: 0 0 6px;"><strong>Hallucination:</strong> fluent output that is false or not supported by the sources.</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1em; margin-top: 0.4em;">
+            <div style="background: #f8f6f3; padding: 1em; border-radius: 8px; text-align: center;">
+              <p style="font-size: 28pt; font-weight: bold; color: var(--danger-color);">19%</p>
+              <p style="font-size: 15.5pt;">of FinanceBench questions GPT-4-Turbo got right searching one store of every company&rsquo;s filings (68% refused, 13% wrong)</p>
             </div>
-            <div style="background: var(--bg-subtle); padding: 1em; border-radius: 8px; text-align: center;">
-              <p style="font-size: 28pt; font-weight: bold; color: var(--danger);">17%</p>
-              <p style="font-size: 12pt;">FinanceBench questions it answered wrongly with the whole filing in context</p>
+            <div style="background: #f8f6f3; padding: 1em; border-radius: 8px; text-align: center;">
+              <p style="font-size: 28pt; font-weight: bold; color: var(--danger-color);">79%</p>
+              <p style="font-size: 15.5pt;">right with the whole filing pasted in (17% wrong)</p>
             </div>
           </div>
           <div style="margin-top: 1em; text-align: left; max-width: 85%; margin-left: auto; margin-right: auto;">
-            <p style="font-size: 13pt;" class="fragment fade-in"><strong>Air Canada chatbot:</strong> Fabricated bereavement policy → tribunal ruled airline liable</p>
-            <p style="font-size: 13pt;" class="fragment fade-in"><strong>Industry shift:</strong> From "ban AI" → "deploy AI responsibly"</p>
+            <p style="font-size: 17pt;" class="fragment fade-in"><strong>Air Canada chatbot:</strong> its website chatbot invented a bereavement-fare refund rule; in 2024 a tribunal held the airline liable for what its chatbot said (about CAD 812)</p>
+            <p style="font-size: 17pt;" class="fragment fade-in"><strong>The lesson:</strong> the tribunal rejected the claim that the chatbot was responsible for itself. The company owns what its bot says.</p>
+            <p style="font-size: 11.5pt; color: var(--muted-color);">Islam et al. (2023), FinanceBench: 150 questions from the benchmark; 2023 models.</p>
           </div>
         </section>
       </section>
 
       <section>
         <section id="rag-pipeline">
-          <h2>How RAG Works: 4 Stages</h2>
-          <div style="display: flex; justify-content: center;">
-            <img src="figures/figure_003_rag_pipeline.png" alt="RAG pipeline: Documents are chunked, embedded into a vector database, user question retrieves similar chunks, LLM generates answer grounded in context" style="width: 75%; border-radius: 8px;">
-          </div>
-          <p style="font-size: 12pt; text-align: center; margin-top: 0.3em; color: var(--text-muted);">Same FOMC corpus from Ch 23 — now as a RAG knowledge base instead of TF-IDF vectors</p>
+          <h2><i class="fa-solid fa-magnifying-glass" style="color: var(--accent-color);"></i> How RAG Works: 4 Stages</h2>
+          <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> How does a model answer from your documents?</p>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px;"><div class="fragment" style="background:#f8f6f3;border-top:4px solid #6B8BA4;border-radius:8px;padding:12px 14px;"><p style="font-size:24pt;font-weight:700;color:#6B8BA4;margin:0;">1. Chunk</p><p style="font-size:14pt;margin:6px 0 4px;"><strong>Split the documents into passages</strong></p><p style="font-size:13pt;color:#6B645E;margin:0;">the 243 sets of FOMC minutes from Ch 23 &rarr; paragraphs</p></div><div class="fragment" style="background:#f8f6f3;border-top:4px solid #6B8BA4;border-radius:8px;padding:12px 14px;"><p style="font-size:24pt;font-weight:700;color:#6B8BA4;margin:0;">2. Embed</p><p style="font-size:14pt;margin:6px 0 4px;"><strong>Turn every passage into a vector</strong></p><p style="font-size:13pt;color:#6B645E;margin:0;">each paragraph &rarr; hundreds of numbers; similar meaning, nearby vectors</p></div><div class="fragment" style="background:#f8f6f3;border-top:4px solid #C47B5A;border-radius:8px;padding:12px 14px;"><p style="font-size:24pt;font-weight:700;color:#C47B5A;margin:0;">3. Retrieve</p><p style="font-size:14pt;margin:6px 0 4px;"><strong>Embed the question; take the closest passages</strong></p><p style="font-size:13pt;color:#6B645E;margin:0;">&ldquo;What did the Fed say about tariffs?&rdquo; &rarr; the 5 nearest paragraphs by cosine</p></div><div class="fragment" style="background:#f8f6f3;border-top:4px solid #5E8C61;border-radius:8px;padding:12px 14px;"><p style="font-size:24pt;font-weight:700;color:#5E8C61;margin:0;">4. Generate</p><p style="font-size:14pt;margin:6px 0 4px;"><strong>The model answers from those passages</strong></p><p style="font-size:13pt;color:#6B645E;margin:0;">asked to cite its passages; check that each passage says what the answer claims</p></div></div><div class="fragment" style="margin-top:14px;background:#fdf3ef;border-left:4px solid #A85C5C;padding:10px 16px;border-radius:8px;"><p style="font-size:14.5pt;margin:0;"><strong>Where it still fails:</strong> step 3 can fetch the wrong paragraphs, and step 4 can misread the right ones. Retrieval narrows what the model reads; it does not make the model read correctly.</p></div>
         </section>
       </section>
 
       <section>
         <section id="rag-equation">
           <h2>Retrieval: Finding Relevant Documents</h2>
+          <p style="font-size: 18pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> Which passages does it read?</p>
           <div style="text-align: center; margin: 1em 0;">
-            <p style="font-size: 18pt;">$$\text{retrieved} = \arg\max_{d \in \mathcal{D}} \; \text{sim}(\text{embed}(q), \text{embed}(d))$$</p>
+            <p style="font-size: 18pt;">$$\text{retrieved} = \text{top-}k_{\,d \in \mathcal{D}} \; \text{sim}(\text{embed}(q), \text{embed}(d))$$</p>
           </div>
           <div style="text-align: left; max-width: 80%; margin: 0 auto;">
-            <p style="font-size: 13pt;" class="fragment fade-in">$q$ = your question</p>
-            <p style="font-size: 13pt;" class="fragment fade-in">$\mathcal{D}$ = all document chunks in the vector database</p>
-            <p style="font-size: 13pt;" class="fragment fade-in">$\text{sim}(\cdot, \cdot)$ = cosine similarity (how close are the vectors?)</p>
-            <p style="font-size: 13pt;" class="fragment fade-in">Instead of making things up → the model reads <strong>YOUR documents</strong> first</p>
+            <p style="font-size: 17pt;" class="fragment fade-in">$q$ = your question</p>
+            <p style="font-size: 17pt;" class="fragment fade-in">$\mathcal{D}$ = all stored chunk vectors (the &ldquo;vector database&rdquo;)</p>
+            <p style="font-size: 17pt;" class="fragment fade-in">$\text{sim}(\cdot, \cdot)$ = cosine similarity, $\frac{a\cdot b}{\|a\|\,\|b\|}$: 1 = same direction, 0 = nothing in common</p>
+            <p style="font-size: 17pt;" class="fragment fade-in">The model reads <strong>your</strong> passages before it writes; it can still misread them or add from memory</p>
           </div>
         </section>
       </section>
 
       <section>
         <section id="poll-3">
-          <h2><i class="fas fa-chart-bar"></i> Class Poll</h2>
-          <p style="font-size: 15pt; margin-bottom: 1em;">RAG reduces hallucination by:</p>
-          <div class="poll-grid" data-poll-id="ch25-econ3916-poll-3">
-            <div class="poll-option" data-value="A">Retraining the model on your specific data</div>
-            <div class="poll-option" data-value="B">Retrieving relevant documents before generating an answer</div>
-            <div class="poll-option" data-value="C">Filtering the model's output with rule-based checks</div>
-            <div class="poll-option" data-value="D">Using a smaller, more focused model</div>
+          <h2><i class="fa-solid fa-chart-bar" style="color: var(--accent-color);"></i> Poll: What Does RAG Change?</h2>
+          <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> What exactly does retrieval change?</p>
+          <p style="font-size: 17pt; font-weight: 600; margin: 4px 0 0;">Your RAG system gives a wrong answer. Which is <strong>not</strong> a possible cause?</p>
+          <div class="poll-grid" data-poll-id="ch25-econ3916-poll-3" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; font-size: 14.5pt;">
+            <div class="poll-option" data-choice="A" style="background: #f0f5f8; padding: 10px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; border: 3px solid transparent;">A) It retrieved the wrong paragraphs</div>
+            <div class="poll-option" data-choice="B" style="background: #f0f5f8; padding: 10px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; border: 3px solid transparent;">B) It misread the right paragraph</div>
+            <div class="poll-option" data-choice="C" style="background: #f0f5f8; padding: 10px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; border: 3px solid transparent;">C) The answer was split across two chunks</div>
+            <div class="poll-option" data-choice="D" style="background: #f0f5f8; padding: 10px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; border: 3px solid transparent;">D) Your documents changed the model&rsquo;s weights</div>
           </div>
-          <div data-poll-results="ch25-econ3916-poll-3" style="display:none;"></div>
+          <div class="fragment fade-up" style="margin-top: 10px;">
+            <div class="poll-results-chart" data-poll-id="ch25-econ3916-poll-3" style="display:flex; gap:20px; align-items:flex-end; justify-content:center; height:84px; margin:0 300px 26px;"></div>
+            <div class="key-result"><p><strong>D.</strong> RAG never changes the weights; that is fine-tuning. A, B and C are how RAG fails: retrieval controls what the model reads, not how well it reads.</p></div>
+          </div>
         </section>
       </section>
 
       <section>
         <section id="decision-scenario">
           <h2><i class="fas fa-balance-scale"></i> Decision: RAG vs Fine-Tuning</h2>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1em; margin-top: 0.5em;">
-            <div style="background: var(--bg-subtle); padding: 0.8em; border-radius: 8px; border-top: 3px solid var(--secondary);">
-              <p style="font-size: 13pt; font-weight: bold; color: var(--secondary);">RAG Pipeline</p>
-              <p style="font-size: 11pt;">Setup: ~$2,000</p>
-              <p style="font-size: 11pt;">Monthly: \$350–\$2,850</p>
-              <p style="font-size: 11pt;">Updates: Near-zero cost</p>
-              <p style="font-size: 11pt;">Accuracy: 19&ndash;50% (GPT-4, FinanceBench)</p>
-            </div>
-            <div style="background: var(--bg-subtle); padding: 0.8em; border-radius: 8px; border-top: 3px solid var(--accent);">
-              <p style="font-size: 13pt; font-weight: bold; color: var(--accent);">Fine-Tuned Model</p>
-              <p style="font-size: 11pt;">Setup: \$10K–\$50K</p>
-              <p style="font-size: 11pt;">Monthly: \$2K–\$5K</p>
-              <p style="font-size: 11pt;">Updates: \$500–\$5K per retrain</p>
-              <p style="font-size: 11pt;">Accuracy: Varies by content</p>
-            </div>
-          </div>
-          <p style="font-size: 14pt; margin-top: 1em; text-align: center;"><strong>Scenario:</strong> 500 FOMC documents, $5K/month budget. <span style="color: var(--accent);">Which do you choose?</span></p>
+          <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> Retrieve, or retrain?</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 6px;"><div style="background: #f8f6f3; padding: 12px 16px; border-radius: 8px; border-top: 3px solid #6B8BA4;"><p style="font-size: 15pt; font-weight: 700; color: #6B8BA4; margin: 0 0 6px;">RAG pipeline</p><p style="font-size: 13.5pt; margin: 4px 0;"><strong>New documents:</strong> embed them and add them; no retraining</p><p style="font-size: 13.5pt; margin: 4px 0;"><strong>Checking:</strong> ask it to cite its passages, then read them</p><p style="font-size: 13.5pt; margin: 4px 0;"><strong>Accuracy:</strong> depends on retrieval: 19% right searching every filing, 50% when told which filing (FinanceBench, 2023)</p></div><div style="background: #f8f6f3; padding: 12px 16px; border-radius: 8px; border-top: 3px solid #C47B5A;"><p style="font-size: 15pt; font-weight: 700; color: #C47B5A; margin: 0 0 6px;">Fine-tuned model <span style="font-weight: 400; font-size: 12.5pt;">(more training on your examples; the weights change)</span></p><p style="font-size: 13.5pt; margin: 4px 0;"><strong>New documents:</strong> retrain, at a cost each time</p><p style="font-size: 13.5pt; margin: 4px 0;"><strong>Checking:</strong> the answer comes from memory; no passage to point to</p><p style="font-size: 13.5pt; margin: 4px 0;"><strong>Good for:</strong> a style or a task format, on a corpus that rarely changes</p><p style="font-size: 13.5pt; margin: 4px 0;"><strong>Both:</strong> many teams fine-tune for format and retrieve for facts</p></div></div><p style="font-size: 15pt; margin-top: 14px; text-align: center;"><strong>Scenario:</strong> a research team wants answers from the FOMC minutes, which grow eight times a year, and must cite them. <span style="color: var(--accent-color);">Which do you choose?</span></p><p class="fragment key-result" style="margin-top: 8px;"><strong>RAG:</strong> the corpus changes and every answer needs a source. Fine-tuning would mean retraining after every meeting, with nothing to cite.</p><p class="fragment" style="font-size: 14pt; text-align: center; margin-top: 6px;">And a team that wants every summary in the Fed&rsquo;s house style, from a fixed archive? &rarr; fine-tuning, or both.</p>
         </section>
       </section>
 
       <section>
         <section id="section-4-divider">
-          <p style="font-size: 12pt; letter-spacing: 1px; color: var(--text-muted); margin: 0; text-align: center;">SECTION 4 &middot; EVALUATING AI-GENERATED ANALYSIS</p>
+          <p style="font-size: 12pt; letter-spacing: 1px; color: var(--muted-color); margin: 0; text-align: center;">SECTION 4 &middot; EVALUATING AI-GENERATED ANALYSIS</p>
           <h2>Clever Hans, Berlin, 1904</h2>
           <div style="text-align: left; max-width: 85%; margin: 0 auto;">
-            <div style="margin-bottom: 0.5em; padding: 0.5em 0.7em; background: var(--bg-subtle); border-left: 4px solid var(--secondary-color); border-radius: 6px;">
+            <div style="margin-bottom: 0.5em; padding: 0.5em 0.7em; background: #f8f6f3; border-left: 4px solid var(--secondary-color); border-radius: 6px;">
               <p style="font-size: 14pt;"><strong>The act.</strong> Asked a sum, the horse tapped out the answer with his hoof. Experts watched and found no trick.</p>
             </div>
-            <div style="margin-bottom: 0.5em; padding: 0.5em 0.7em; background: var(--bg-subtle); border-left: 4px solid var(--accent-color); border-radius: 6px;" class="fragment fade-in">
+            <div style="margin-bottom: 0.5em; padding: 0.5em 0.7em; background: #f8f6f3; border-left: 4px solid var(--accent-color); border-radius: 6px;" class="fragment fade-in">
               <p style="font-size: 14pt;"><strong>The test</strong> (the psychologist Oskar Pfungst, 1907). When Hans could see his questioner: <strong>50 of 56</strong> right (89%). With blinkers, so he could not: <strong>2 of 35</strong> (6%). And when the questioner did not know the answer himself, Hans failed too.</p>
             </div>
-            <div style="margin-bottom: 0.5em; padding: 0.5em 0.7em; background: var(--bg-subtle); border-left: 4px solid var(--success-color); border-radius: 6px;" class="fragment fade-in">
+            <div style="margin-bottom: 0.5em; padding: 0.5em 0.7em; background: #f8f6f3; border-left: 4px solid var(--success-color); border-radius: 6px;" class="fragment fade-in">
               <p style="font-size: 14pt;"><strong>What he was reading:</strong> small movements of the questioner&rsquo;s head and posture as the right count arrived. An answer shaped by the asker, not arithmetic.</p>
             </div>
           </div>
-          <p class="fragment fade-in" style="font-size: 16pt; font-weight: 700; text-align: center; color: var(--primary-color); margin-top: 0.6em;">The habit for AI output: ask again without hinting at the answer you expect.</p>
-          <p style="font-size: 10.5pt; color: var(--text-muted); text-align: center; margin-top: 0.5em;">Pfungst, <em>Clever Hans</em> (1907; English 1911). Counts as reported in the Wikipedia article &ldquo;Clever Hans&rdquo;.</p>
+          <p class="fragment fade-in" style="font-size: 16pt; font-weight: 700; text-align: center; color: var(--primary-color); margin-top: 0.6em;">Chat models do the same: they lean toward the answer your question hints at (sycophancy). The habit for AI output: ask again without hinting at the answer you expect.</p>
+          <p style="font-size: 10.5pt; color: var(--muted-color); text-align: center; margin-top: 0.5em;">Pfungst, <em>Clever Hans</em> (1907; English 1911). Counts as reported in the Wikipedia article &ldquo;Clever Hans&rdquo;.</p>
         </section>
       </section>
 
       <section>
         <section id="verification">
           <h2>The 4-Step Verification Framework</h2>
+          <p style="font-size: 15.5pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> What do you check, and in what order?</p>
           <div style="text-align: left; max-width: 85%; margin: 0 auto;">
-            <div style="margin-bottom: 0.5em; padding: 0.5em; background: var(--bg-subtle); border-radius: 6px;" class="fragment fade-in">
-              <p style="font-size: 14pt;"><strong>1. Source Verification</strong> — Does the claim cite a verifiable source? No source → unverified.</p>
+            <div style="margin-bottom: 0.5em; padding: 0.5em; background: #f8f6f3; border-radius: 6px;" class="fragment fade-in">
+              <p style="font-size: 15.5pt;"><strong>1. Source Verification</strong> — Does it cite a source, and does the source exist and say this? Avianca&rsquo;s citations looked real.</p>
             </div>
-            <div style="margin-bottom: 0.5em; padding: 0.5em; background: var(--bg-subtle); border-radius: 6px;" class="fragment fade-in">
-              <p style="font-size: 14pt;"><strong>2. Consistency Check</strong> — Does it pass a sanity test? "15% unemployment" → your domain knowledge flags this.</p>
+            <div style="margin-bottom: 0.5em; padding: 0.5em; background: #f8f6f3; border-radius: 6px;" class="fragment fade-in">
+              <p style="font-size: 15.5pt;"><strong>2. Consistency Check</strong> — Does it pass a sanity test? &ldquo;GDP grew 12% last year&rdquo; → your domain knowledge flags this.</p>
             </div>
-            <div style="margin-bottom: 0.5em; padding: 0.5em; background: var(--bg-subtle); border-radius: 6px;" class="fragment fade-in">
-              <p style="font-size: 14pt;"><strong>3. Adversarial Testing</strong> — Ask the same question differently, without hinting at the answer you expect (Clever Hans). Different answers → at least one is wrong.</p>
+            <div style="margin-bottom: 0.5em; padding: 0.5em; background: #f8f6f3; border-radius: 6px;" class="fragment fade-in">
+              <p style="font-size: 15.5pt;"><strong>3. Adversarial Testing</strong> — Ask the same question differently, without hinting at the answer you expect (Clever Hans). Different answers → at least one is wrong. The same answer twice is not proof either.</p>
             </div>
-            <div style="margin-bottom: 0.5em; padding: 0.5em; background: var(--bg-subtle); border-radius: 6px;" class="fragment fade-in">
-              <p style="font-size: 14pt;"><strong>4. Reproduction</strong> — Re-run the analysis yourself. AI accelerates; it doesn't replace.</p>
+            <div style="margin-bottom: 0.5em; padding: 0.5em; background: #f8f6f3; border-radius: 6px;" class="fragment fade-in">
+              <p style="font-size: 15.5pt;"><strong>4. Reproduction</strong> — Re-run it yourself. The AI can draft the code; the numbers you report come from your own run.</p>
             </div>
           </div>
-          <p style="font-size: 12pt; color: var(--text-muted); margin-top: 0.5em; text-align: center;" class="fragment fade-in">These are the same habits from 24 chapters of this course — applied to AI output</p>
+          <p style="font-size: 13.5pt; color: var(--muted-color); margin-top: 0.5em; text-align: center;" class="fragment fade-in">These are the same habits from 24 chapters of this course — applied to AI output</p>
+        </section>
+        <section id="portfolio-check" style="padding: 28px 50px;">
+          <h2><i class="fa-solid fa-user-check" style="color: var(--accent-color);"></i> Spot the Fabricated Portfolio Line</h2>
+          <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> Would you catch a made-up number on your own site?</p>
+          <p style="font-size:15pt;margin:0 0 8px;">Four lines for a portfolio site. Hands up: which one did the lab actually print?</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div style="background:#f8f6f3;border-radius:8px;padding:9px 14px;font-size:15pt;"><strong>A)</strong> &ldquo;Classified hawkish vs. dovish FOMC minutes with 87% accuracy&rdquo;</div><div style="background:#f8f6f3;border-radius:8px;padding:9px 14px;font-size:15pt;"><strong>B)</strong> &ldquo;Expanding-window backtest: Prophet MASE = 0.72&rdquo;</div><div style="background:#f8f6f3;border-radius:8px;padding:9px 14px;font-size:15pt;"><strong>C)</strong> &ldquo;Tuned random forest: test R&sup2; = 0.83&rdquo;</div><div style="background:#f8f6f3;border-radius:8px;padding:9px 14px;font-size:15pt;"><strong>D)</strong> &ldquo;Tuned random forest: test R&sup2; 0.81, against 0.58 for ridge&rdquo;</div></div><div class="fragment" style="margin-top:10px;"><p style="font-size:13.5pt;margin:4px 0;"><strong style="color:#A85C5C;">A: never computed.</strong> Lab 23 fits no classifier: it scores sentiment and runs K-Means. There is no accuracy to report.</p><p style="font-size:13.5pt;margin:4px 0;"><strong style="color:#A85C5C;">B: never computed.</strong> Lab 21 runs no backtest: it fits once and forecasts 24 months from one origin.</p><p style="font-size:13.5pt;margin:4px 0;"><strong style="color:#A85C5C;">C: never computed.</strong> Lab 19 is seeded: every notebook prints 0.8116, not 0.83.</p><p style="font-size:13.5pt;margin:4px 0;"><strong style="color:#5E8C61;">D: printed by Lab 19.</strong> What Lab 19 prints (0.8116 and 0.5758), and the comparison says why it matters.</p></div><div class="fragment key-result" style="margin-top:8px;"><p>The rule for Lab 25: every number on your site is one your notebook printed. Source, consistency, reproduction: three of the four steps, on your own claims.</p></div>
         </section>
       </section>
 
       <section>
         <section id="poll-4">
-          <h2><i class="fas fa-chart-bar"></i> Class Poll</h2>
-          <p style="font-size: 15pt; margin-bottom: 1em;">Your AI says "unemployment hit 15% last quarter." First step?</p>
-          <div class="poll-grid" data-poll-id="ch25-econ3916-poll-4">
-            <div class="poll-option" data-value="A">Check the source — ask for the BLS release</div>
-            <div class="poll-option" data-value="B">Ask the AI to verify its own claim</div>
-            <div class="poll-option" data-value="C">Run the analysis yourself immediately</div>
-            <div class="poll-option" data-value="D">Accept it if the prompt was well-crafted</div>
+          <h2><i class="fa-solid fa-chart-bar" style="color: var(--accent-color);"></i> Poll: First Step?</h2>
+          <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> What is the cheapest check that settles it?</p>
+          <p style="font-size: 17pt; font-weight: 600; margin: 4px 0 0;">Your AI says &ldquo;unemployment hit 15% last month.&rdquo; First step?</p>
+          <div class="poll-grid" data-poll-id="ch25-econ3916-poll-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; font-size: 14.5pt;">
+            <div class="poll-option" data-choice="A" style="background: #f0f5f8; padding: 10px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; border: 3px solid transparent;">A) Look it up yourself: the BLS release or FRED</div>
+            <div class="poll-option" data-choice="B" style="background: #f0f5f8; padding: 10px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; border: 3px solid transparent;">B) Ask the AI to verify its own claim</div>
+            <div class="poll-option" data-choice="C" style="background: #f0f5f8; padding: 10px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; border: 3px solid transparent;">C) Run the analysis yourself immediately</div>
+            <div class="poll-option" data-choice="D" style="background: #f0f5f8; padding: 10px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; border: 3px solid transparent;">D) Accept it if the prompt was well-crafted</div>
           </div>
-          <div data-poll-results="ch25-econ3916-poll-4" style="display:none;"></div>
+          <div class="fragment fade-up" style="margin-top: 10px;">
+            <div class="poll-results-chart" data-poll-id="ch25-econ3916-poll-4" style="display:flex; gap:20px; align-items:flex-end; justify-content:center; height:84px; margin:0 300px 26px;"></div>
+            <div class="key-result"><p><strong>A.</strong> Open the BLS release yourself; it settles it in a minute. <strong>B</strong> is what the Avianca lawyer did: ChatGPT said its cases were real. <strong>C</strong> is step 4, worth it only after the cheap checks fail.</p></div>
+          </div>
         </section>
       </section>
 
       <section>
         <section id="career">
           <h2>The AI-Literate Economist in 2026</h2>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1em; margin-top: 0.5em;">
-            <div>
-              <div style="text-align: center; margin-bottom: 0.5em;">
-                <p style="font-size: 36pt; font-weight: bold; color: var(--accent);">56%</p>
-                <p style="font-size: 12pt;">Wage premium for AI skills (PwC 2025)</p>
-                <p style="font-size: 11pt; color: var(--text-muted);">Up from 25% in 2024</p>
-              </div>
-              <div style="text-align: center;">
-                <p style="font-size: 28pt; font-weight: bold; color: var(--secondary);">73%</p>
-                <p style="font-size: 12pt;">Engineering teams using AI daily</p>
-              </div>
-            </div>
-            <div>
-              <img src="figures/figure_004_ai_adoption_trend.png" alt="AI adoption trend rising from 18% to 73% over 2024-2026" style="width: 100%; border-radius: 8px;">
-            </div>
-          </div>
+          <p style="font-size: 15.5pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> Is this worth anything on the job market?</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 10px;"><div style="background: #f8f6f3; border-radius: 10px; padding: 18px; text-align: center;"><p style="font-size: 40pt; font-weight: 700; color: #C47B5A; margin: 0;">56%</p><p style="font-size: 17pt; margin: 6px 0;">higher pay advertised for jobs that require AI skills, against similar jobs that do not</p><p style="font-size: 13.5pt; color: var(--muted-color); margin: 0;">PwC 2025 Global AI Jobs Barometer (job postings); 25% the year before</p></div><div style="background: #f8f6f3; border-radius: 10px; padding: 18px; text-align: center;"><p style="font-size: 40pt; font-weight: 700; color: #6B8BA4; margin: 0;">51%</p><p style="font-size: 17pt; margin: 6px 0;">of professional developers use AI tools every day</p><p style="font-size: 13.5pt; color: var(--muted-color); margin: 0;">Stack Overflow 2025 Developer Survey (50.6%)</p></div></div><p class="fragment" style="font-size: 17pt; text-align: center; margin-top: 16px;">A premium in job ads is not proof the skill <em>causes</em> higher pay: those jobs differ in other ways too (confounding, as in Ch 24).</p>
+        </section>
+        <section id="lab25" style="padding: 28px 50px;">
+          <h2><i class="fa-solid fa-laptop-code" style="color: var(--accent-color);"></i> Lab 25: Your Portfolio Site, Built With an Agent</h2>
+          <p style="font-size: 15.5pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> What will trip you up first?</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px;"><div style="background:#f8f6f3;border-radius:8px;padding:12px 16px;"><p style="font-size: 17pt;font-weight:700;margin:0 0 6px;">Before you start (Part 1)</p><p style="font-size: 15pt;margin:4px 0;">Sign in with <code>claude auth login</code>. There is no <code>claude login</code>: the tool reads an unknown word as a question, so it opens a chat about &ldquo;login&rdquo; and nothing seems to happen.</p><p style="font-size: 15pt;margin:4px 0;">A skill is a folder. Unzip <code>build-portfolio-site.zip</code> into <code>~/.claude/skills/</code>; check that <code>SKILL.md</code> is directly inside <code>build-portfolio-site/</code>.</p><p style="font-size: 15pt;margin:4px 0;">A command that seems to do nothing: run <code>claude --help</code>.</p></div><div style="background:#f8f6f3;border-radius:8px;padding:12px 16px;"><p style="font-size: 17pt;font-weight:700;margin:0 0 6px;">The lab, Parts 2&ndash;6</p><p style="font-size: 15pt;margin:4px 0;"><strong>2.</strong> An agent scaffolds the site from your bio.</p><p style="font-size: 15pt;margin:4px 0;"><strong>3.</strong> Three projects from your labs, <em>your</em> numbers.</p><p style="font-size: 15pt;margin:4px 0;"><strong>4.</strong> One section of your own design.</p><p style="font-size: 15pt;margin:4px 0;"><strong>5.</strong> Push to GitHub, deploy on Vercel, open it on your phone.</p><p style="font-size: 15pt;margin:4px 0;"><strong>6.</strong> Reflection: what worked, what you fixed by hand.</p></div></div><p data-term="2026-fall" style="font-size: 15.5pt;text-align:center;margin-top:10px;">Lab 25 is due <strong>Sunday 13 December, 11:59pm</strong>.</p>
         </section>
       </section>
 
       <section>
         <section id="takeaways">
           <h2>Key Takeaways</h2>
+          <p style="font-size: 18pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> What should stick?</p>
           <div style="text-align: left; max-width: 90%; margin: 0 auto;">
-            <p style="font-size: 14pt; margin-bottom: 0.5em;" class="fragment fade-in"><strong>1.</strong> LLMs predict tokens, not facts. GPT-4-Turbo answered 17% of FinanceBench wrong with the filing in hand.</p>
-            <p style="font-size: 14pt; margin-bottom: 0.5em;" class="fragment fade-in"><strong>2.</strong> AI productivity depends on context — 55.8% speedup for simple tasks, 19% slowdown for complex ones.</p>
-            <p style="font-size: 14pt; margin-bottom: 0.5em;" class="fragment fade-in"><strong>3.</strong> RAG grounds AI in your documents — chunk → embed → retrieve → generate. How you retrieve moved FinanceBench accuracy from 19% to 50%.</p>
-            <p style="font-size: 14pt; margin-bottom: 0.5em;" class="fragment fade-in"><strong>4.</strong> Verify like an economist — source, consistency, adversarial, reproduction.</p>
-            <p style="font-size: 14pt;" class="fragment fade-in"><strong>5.</strong> AI literacy is a career multiplier — 56% wage premium and growing.</p>
+            <p style="font-size: 18pt; margin-bottom: 0.5em;" class="fragment fade-in"><strong>1.</strong> LLMs predict tokens, not facts: fluent and false read the same.</p>
+            <p style="font-size: 18pt; margin-bottom: 0.5em;" class="fragment fade-in"><strong>2.</strong> AI productivity results vary: 55.8% faster on one set task; 19% longer for experts on their own code, who felt 20% faster. Tasks, people and tools all differ.</p>
+            <p style="font-size: 18pt; margin-bottom: 0.5em;" class="fragment fade-in"><strong>3.</strong> RAG puts your documents in front of the model: chunk &rarr; embed &rarr; retrieve &rarr; generate. Retrieval matters: 19% right searching every filing, 50% searching the right one.</p>
+            <p style="font-size: 18pt; margin-bottom: 0.5em;" class="fragment fade-in"><strong>4.</strong> Verify like an economist — source, consistency, adversarial, reproduction.</p>
+            <p style="font-size: 18pt;" class="fragment fade-in"><strong>5.</strong> AI skills are priced in job ads: a 56% premium in 2025, up from 25%. Pair the tool with the economics.</p>
           </div>
         </section>
       </section>
@@ -499,6 +520,7 @@
               <p style="font-size: 16pt;"><i class="fa-solid fa-lock" style="color: var(--danger-color);"></i> <strong>Attendance is the check-in on your phone</strong> &mdash; enter your NUID once, then vote in today&rsquo;s polls. <strong>No Canvas quiz and no access code.</strong></p>
             </div>
           </div>
+          <p data-term="2026-fall" style="font-size: 15pt; text-align: center; margin-top: 10px;"><strong>Quiz 2</strong> (Topics 14&ndash;25) opens <strong>Monday 14 December</strong> and closes <strong>Sunday 20 December, 11:59pm</strong>. The review slides and practice set are in the Quiz 2 module on Canvas.</p>
         </section>
       </section>
 
@@ -517,10 +539,10 @@
       transition: 'fade',
       transitionSpeed: 'default',
       backgroundTransition: 'fade',
-      center: true,
-      width: 1920,
-      height: 1080,
-      margin: 0.05,
+      center: false,
+      width: 1280,
+      height: 720,
+      margin: 0,
       plugins: [ RevealMath.MathJax3 ]
     });
   </script>

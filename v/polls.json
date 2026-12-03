@@ -116,9 +116,9 @@
   "ch24-econ3916-poll2-cross-fitting": "24-2",
   "ch24-econ3916-poll3-method-choice": "24-4",
   "ch25-econ3916-poll-1": "25-1",
-  "ch25-econ3916-poll-2": "25-2",
   "ch25-econ3916-poll-3": "25-3",
   "ch25-econ3916-poll-4": "25-4",
+  "ch25-econ3916-poll2-metr-guess": "25-2",
   "ch26-econ3916-poll-1": "26-1",
   "ch26-econ3916-poll-2": "26-2",
   "ch26-econ3916-poll-3": "26-3",
@@ -449,7 +449,7 @@
   ],
   "25-2": [
    "ch25-ai-literacy-generative-tools",
-   "ch25-econ3916-poll-2"
+   "ch25-econ3916-poll2-metr-guess"
   ],
   "25-3": [
    "ch25-ai-literacy-generative-tools",

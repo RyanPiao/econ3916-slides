@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=2baa38b91cc615d5443de8888630f020">
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=e74f8622726967c02d915280e43342f2">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Causal ML: Double Machine Learning</title>
@@ -507,7 +507,7 @@ dml_plr.fit()</code></pre>
         <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> What should stick?</p>
         <div style="display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 6px;">
           <div style="background: #f8f6f3; padding: 9px 20px; border-radius: 8px; border-left: 4px solid #E74C3C;">
-            <p style="font-size: 14pt; line-height: 1.5;"><strong>1.</strong> Naive ML fails for causation: the bias shrinks more slowly than the standard error, so <strong>more data makes you surer of a wrong number</strong>.</p>
+            <p style="font-size: 14pt; line-height: 1.5;"><strong>1.</strong> Naive ML fails for causation: more data shrinks the bias, but the standard error too; in Lab 24&rsquo;s design LASSO is still 2.9 SEs off at 16,000 households. <strong>More data can make you surer of a wrong number.</strong></p>
           </div>
           <div style="background: #f8f6f3; padding: 9px 20px; border-radius: 8px; border-left: 4px solid #2980B9;">
             <p style="font-size: 14pt; line-height: 1.5;"><strong>2.</strong> DML = FWL + ML — partial out confounders from <em>both</em> Y and D, then regress residuals.</p>
